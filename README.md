@@ -1,5 +1,11 @@
 # 🥗 ECU Applied Nutrition — Interactive Study Site
 
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222222?logo=github&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 Hi, I'm **Mohamed**, a nursing student at the **Faculty of Nursing, Egyptian Chinese
 University (ECU)**. A few days before our Applied Nutrition exam, I noticed my classmates
 were drowning in lecture slides with very little time left — so I built this site to help
@@ -45,12 +51,37 @@ real thing. No accounts, no downloads — just open the link and start studying.
   with the same instant-feedback system.
 - **"Short on time? Start here" fast path** — a guided order (doctor's revision → final
   revision → final exam → lectures) designed for the final days before the exam.
+- **Quick search (بحث سريع)** — search every lecture, mind map, confusion table and
+  question in Arabic or English, with grouped results that jump to the right place.
+- **Timed exam mode (امتحان بمؤقت)** — the 50 MCQ final exam against the clock
+  (30/45/60/90 minutes), auto-submit at zero, final score and a full mistakes report.
+- **Flashcards (فلاش كاردز)** — tap-to-flip cards for must-know numbers and
+  memorization (بصمجة) items, with shuffle and know / don't-know tracking.
+- **Hard-question stars (⭐)** — bookmark any tricky question while solving and
+  review them all in one place before the exam.
+- **Per-lecture progress** — completion percentage per lecture and overall,
+  saved locally on the student's device.
 - **Dark mode (الوضع الليلي)** — toggle in the navigation, remembered between visits,
   defaults to the system preference.
 - **Progress tracking** — completed lecture quizzes and scores are saved locally and shown
   on the home page.
 - **Mobile-first and shareable** — responsive layout, WhatsApp/Telegram share buttons and
   copy-link, plus a one-time welcome modal pointing students to the Telegram channel.
+
+## 📸 Screenshots
+
+<!-- TODO (Mohamed): drop real screenshots into assets/screenshots/ and
+     uncomment the table below. Suggested shots: home page (light),
+     home page (dark mode), a lecture mind map, doctor's revision,
+     timed exam. -->
+
+| Home | Dark mode | Doctor's Revision |
+| --- | --- | --- |
+| _screenshot coming soon_ | _screenshot coming soon_ | _screenshot coming soon_ |
+
+<!-- ![Home](assets/screenshots/home.png) -->
+<!-- ![Dark mode](assets/screenshots/dark-mode.png) -->
+<!-- ![Doctor's Revision](assets/screenshots/doctor-revision.png) -->
 
 ## 🛠️ Tech stack
 

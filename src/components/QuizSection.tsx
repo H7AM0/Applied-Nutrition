@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect } from "react";
 import type { MCQuestion, MatchQuestion, FillQuestion } from "../data/lectureData";
 import { storage } from "../lib/storage";
+import StarButton from "./StarButton";
+import { recordAnswered } from "../lib/progress";
 
 function saveMcqProgress(lectureId: number, correct: number, total: number) {
   try {
@@ -11,11 +13,12 @@ function saveMcqProgress(lectureId: number, correct: number, total: number) {
 }
 
 function MCQBlock({
-  q, idx, onAnswer,
+  q, idx, onAnswer, lectureId,
 }: {
   q: MCQuestion;
   idx: number;
   onAnswer?: (isCorrect: boolean) => void;
+  lectureId?: number;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const answered = selected !== null;
@@ -28,10 +31,19 @@ function MCQBlock({
 
   return (
     <div className="border border-border rounded-xl p-4 bg-card">
-      <p className="font-medium text-sm mb-3">
-        <span className="text-primary font-bold mr-2">Q{idx + 1}.</span>
-        {q.question}
-      </p>
+      <div className="flex items-start justify-between gap-2 mb-3">
+        <p className="font-medium text-sm">
+          <span className="text-primary font-bold mr-2">Q{idx + 1}.</span>
+          {q.question}
+        </p>
+        <StarButton item={{
+          key: lectureId ? `lec${lectureId}:${q.id}` : `quiz:${q.id}`,
+          source: lectureId ? `Lecture ${lectureId} MCQ` : "Quiz",
+          href: lectureId ? `/lecture/${lectureId}` : "/exam",
+          question: q.question, options: q.options, correct: q.correct,
+          answer: q.options[q.correct] ?? "", explanation: q.explanation,
+        }} />
+      </div>
       <div className="space-y-2">
         {q.options.map((opt, oi) => {
           let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-all ";
@@ -71,6 +83,7 @@ function MCQSet({ mcqs, lectureId }: { mcqs: MCQuestion[]; lectureId?: number })
   const [completed, setCompleted] = useState(false);
 
   function handleAnswer(qid: string, isCorrect: boolean) {
+    if (lectureId) recordAnswered(lectureId, qid);
     setAnsweredMap(prev => {
       if (prev.has(qid)) return prev;
       const next = new Map(prev);
@@ -111,7 +124,7 @@ function MCQSet({ mcqs, lectureId }: { mcqs: MCQuestion[]; lectureId?: number })
       )}
 
       {mcqs.map((q, i) => (
-        <MCQBlock key={q.id} q={q} idx={i} onAnswer={(ok) => handleAnswer(q.id, ok)} />
+        <MCQBlock key={q.id} q={q} idx={i} lectureId={lectureId} onAnswer={(ok) => handleAnswer(q.id, ok)} />
       ))}
 
       {completed && (

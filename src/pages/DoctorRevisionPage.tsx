@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { revisionQuestions, mustKnowNumbers, examTips, type RevisionQuestion } from "../data/revisionQuestions";
+import StarButton from "../components/StarButton";
 
 function QuestionCard({ q, idx }: { q: RevisionQuestion; idx: number }) {
   const [selected, setSelected] = useState<number | null>(null);
@@ -15,10 +16,17 @@ function QuestionCard({ q, idx }: { q: RevisionQuestion; idx: number }) {
         {q.starred && <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">★ مهم — الدكتورة ركّزت عليه</span>}
         {q.memorization && <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300">بصمجة</span>}
       </div>
-      <p className="font-medium text-sm mb-3">
-        <span className="text-primary font-bold mr-2">Q{idx + 1}.</span>
-        {q.question}
-      </p>
+      <div className="flex items-start justify-between gap-2 mb-3">
+        <p className="font-medium text-sm">
+          <span className="text-primary font-bold mr-2">Q{idx + 1}.</span>
+          {q.question}
+        </p>
+        <StarButton item={{
+          key: `rev:${q.id}`, source: `Doctor's Revision — ${q.section}`,
+          href: "/doctor-revision", question: q.question, options: q.options,
+          correct: q.correct, answer: q.answer, explanation: q.explanation,
+        }} />
+      </div>
 
       {isMcq ? (
         <div className="space-y-2">

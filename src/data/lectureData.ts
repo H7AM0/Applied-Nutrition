@@ -54,28 +54,52 @@ export interface Lecture {
   fillBlanks: FillQuestion[];
 }
 
-import { lecture1 } from "./lectures/lec1";
-import { lecture2 } from "./lectures/lec2";
-import { lecture3 } from "./lectures/lec3";
-import { lecture4 } from "./lectures/lec4";
-import { lecture5 } from "./lectures/lec5";
-import { lecture6 } from "./lectures/lec6";
-import { lecture7 } from "./lectures/lec7";
-import { lecture8 } from "./lectures/lec8";
-import { lecture9 } from "./lectures/lec9";
-import { lecture10 } from "./lectures/lec10";
-import { lecture11 } from "./lectures/lec11";
+export interface LectureMeta {
+  id: number;
+  title: string;
+  arabicTitle: string;
+  color: string;
+  icon: string;
+  mcqCount: number;
+}
 
-export const lectures: Lecture[] = [
-  lecture1,
-  lecture2,
-  lecture3,
-  lecture4,
-  lecture5,
-  lecture6,
-  lecture7,
-  lecture8,
-  lecture9,
-  lecture10,
-  lecture11,
+/** Lightweight metadata for the home page — no lecture content, so the
+ *  first load stays small. Full content loads on demand per lecture. */
+export const lectureMeta: LectureMeta[] = [
+  { id: 1, title: "Carbohydrates", arabicTitle: "الكربوهيدرات", color: "amber", icon: "🍞", mcqCount: 20 },
+  { id: 2, title: "Fats (Lipids)", arabicTitle: "الدهون", color: "orange", icon: "🥑", mcqCount: 20 },
+  { id: 3, title: "Proteins", arabicTitle: "البروتينات", color: "red", icon: "🥩", mcqCount: 20 },
+  { id: 4, title: "Vitamins & Minerals", arabicTitle: "الفيتامينات والمعادن", color: "green", icon: "💊", mcqCount: 20 },
+  { id: 5, title: "Diabetes Mellitus", arabicTitle: "مرض السكري", color: "blue", icon: "🩸", mcqCount: 20 },
+  { id: 6, title: "Atherosclerosis", arabicTitle: "تصلب الشرايين", color: "rose", icon: "🫀", mcqCount: 20 },
+  { id: 7, title: "Hypertension", arabicTitle: "ارتفاع ضغط الدم", color: "purple", icon: "💓", mcqCount: 20 },
+  { id: 8, title: "Peptic Ulcer & Gallbladder Disease", arabicTitle: "قرحة المعدة وأمراض المرارة", color: "teal", icon: "🩺", mcqCount: 20 },
+  { id: 9, title: "Anemia", arabicTitle: "الأنيميا", color: "rose", icon: "🩸", mcqCount: 20 },
+  { id: 10, title: "Liver Disease", arabicTitle: "أمراض الكبد", color: "emerald", icon: "🧬", mcqCount: 20 },
+  { id: 11, title: "Obesity and Diet Therapy", arabicTitle: "السمنة", color: "indigo", icon: "⚖️", mcqCount: 20 },
 ];
+
+const loaders: Record<number, () => Promise<Lecture>> = {
+  1: () => import("./lectures/lec1").then(m => m.lecture1),
+  2: () => import("./lectures/lec2").then(m => m.lecture2),
+  3: () => import("./lectures/lec3").then(m => m.lecture3),
+  4: () => import("./lectures/lec4").then(m => m.lecture4),
+  5: () => import("./lectures/lec5").then(m => m.lecture5),
+  6: () => import("./lectures/lec6").then(m => m.lecture6),
+  7: () => import("./lectures/lec7").then(m => m.lecture7),
+  8: () => import("./lectures/lec8").then(m => m.lecture8),
+  9: () => import("./lectures/lec9").then(m => m.lecture9),
+  10: () => import("./lectures/lec10").then(m => m.lecture10),
+  11: () => import("./lectures/lec11").then(m => m.lecture11),
+};
+
+/** Load one lecture's full content (its own chunk). */
+export function loadLecture(id: number): Promise<Lecture | null> {
+  const load = loaders[id];
+  return load ? load() : Promise.resolve(null);
+}
+
+/** Load every lecture — used by search, which needs the full text. */
+export function loadAllLectures(): Promise<Lecture[]> {
+  return Promise.all(lectureMeta.map(m => loaders[m.id]()));
+}

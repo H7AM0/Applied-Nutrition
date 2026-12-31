@@ -1,14 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Router, Switch, Route, useLocation } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { storage } from "./lib/storage";
 import WelcomeModal from "./components/WelcomeModal";
 import Navigation from "./components/Navigation";
-import HomePage from "./pages/HomePage";
-import LecturePage from "./pages/LecturePage";
-import FinalRevisionPage from "./pages/FinalRevisionPage";
-import FinalExamPage from "./pages/FinalExamPage";
-import DoctorRevisionPage from "./pages/DoctorRevisionPage";
+// Route-level code splitting: each page (and the lecture data it pulls
+// in) loads on demand, so the first paint stays light on mobile data.
+const HomePage = lazy(() => import("./pages/HomePage"));
+const LecturePage = lazy(() => import("./pages/LecturePage"));
+const FinalRevisionPage = lazy(() => import("./pages/FinalRevisionPage"));
+const FinalExamPage = lazy(() => import("./pages/FinalExamPage"));
+const DoctorRevisionPage = lazy(() => import("./pages/DoctorRevisionPage"));
+const SearchPage = lazy(() => import("./pages/SearchPage"));
+const FlashcardsPage = lazy(() => import("./pages/FlashcardsPage"));
+const StarredPage = lazy(() => import("./pages/StarredPage"));
 
 const DARK_KEY = "ecu_dark";
 const WELCOME_SEEN_KEY = "ecu_applied_nutrition_welcome_seen";
@@ -78,14 +83,19 @@ function PageSwitch() {
 
   return (
     <div key={location} className="page-fade-in">
-      <Switch>
-        <Route path="/" component={HomePage} />
-        <Route path="/lecture/:id" component={LecturePage} />
-        <Route path="/revision" component={FinalRevisionPage} />
-        <Route path="/exam" component={FinalExamPage} />
-        <Route path="/doctor-revision" component={DoctorRevisionPage} />
-        <Route component={HomePage} />
-      </Switch>
+      <Suspense fallback={<p className="arabic-text text-center text-muted-foreground py-16">⏳ جاري التحميل…</p>}>
+        <Switch>
+          <Route path="/" component={HomePage} />
+          <Route path="/lecture/:id" component={LecturePage} />
+          <Route path="/revision" component={FinalRevisionPage} />
+          <Route path="/exam" component={FinalExamPage} />
+          <Route path="/doctor-revision" component={DoctorRevisionPage} />
+          <Route path="/search" component={SearchPage} />
+          <Route path="/flashcards" component={FlashcardsPage} />
+          <Route path="/starred" component={StarredPage} />
+          <Route component={HomePage} />
+        </Switch>
+      </Suspense>
     </div>
   );
 }

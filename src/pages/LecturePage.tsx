@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "wouter";
 import confetti from "canvas-confetti";
-import { lectures } from "../data/lectureData";
+import { lectureMeta, loadLecture, type Lecture } from "../data/lectureData";
 import MindMapSection from "../components/MindMapSection";
 import ConfusionSection from "../components/ConfusionSection";
 import QuizSection from "../components/QuizSection";
@@ -43,8 +43,21 @@ function scrollTop() {
 export default function LecturePage() {
   const params = useParams<{ id: string }>();
   const id = parseInt(params.id ?? "1");
-  const lecture = lectures.find(l => l.id === id);
+  const [lecture, setLecture] = useState<Lecture | null>(null);
+  const [notFound, setNotFound] = useState(false);
   const [section, setSection] = useState<Section>("map");
+
+  // Lecture content is its own chunk, loaded on demand.
+  useEffect(() => {
+    let alive = true;
+    setLecture(null);
+    setNotFound(false);
+    loadLecture(id).then(l => {
+      if (!alive) return;
+      if (l) setLecture(l); else setNotFound(true);
+    });
+    return () => { alive = false; };
+  }, [id]);
 
   useEffect(() => {
     setSection("map");
@@ -69,14 +82,16 @@ export default function LecturePage() {
   if (!lecture) {
     return (
       <div className="py-12 text-center">
-        <p className="text-muted-foreground mb-4">Lecture not found.</p>
-        <Link href="/" className="text-primary underline">← Back to Home</Link>
+        <p className="arabic-text text-muted-foreground mb-4">
+          {notFound ? "المحاضرة مش موجودة." : "⏳ جاري تحميل المحاضرة…"}
+        </p>
+        {notFound && <Link href="/" className="text-primary underline">← Back to Home</Link>}
       </div>
     );
   }
 
-  const prevLec = lectures.find(l => l.id === id - 1);
-  const nextLec = lectures.find(l => l.id === id + 1);
+  const prevLec = lectureMeta.find(l => l.id === id - 1);
+  const nextLec = lectureMeta.find(l => l.id === id + 1);
 
   const currentIdx = SECTIONS.indexOf(section);
   const nextSection = SECTIONS[currentIdx + 1] ?? null;
@@ -217,7 +232,7 @@ export default function LecturePage() {
             </div>
             {nextLec && (
               <Link
-                href="/lecture/${nextLec.id}"
+                href={`/lecture/${nextLec.id}`}
                 onClick={() => setTimeout(scrollTop, 50)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white ${colorBg[lecture.color]} hover:opacity-90 transition-all`}
               >
@@ -232,7 +247,7 @@ export default function LecturePage() {
       <div className="flex justify-between mt-5 pt-4 border-t border-border">
         {prevLec ? (
           <Link
-            href="/lecture/${prevLec.id}"
+            href={`/lecture/${prevLec.id}`}
             onClick={() => setTimeout(scrollTop, 50)}
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group">
             <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
@@ -244,7 +259,7 @@ export default function LecturePage() {
         ) : <div />}
         {nextLec ? (
           <Link
-            href="/lecture/${nextLec.id}"
+            href={`/lecture/${nextLec.id}`}
             onClick={() => setTimeout(scrollTop, 50)}
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors text-right group">
             <div>

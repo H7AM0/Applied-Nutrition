@@ -15,6 +15,9 @@ export default function Navigation({ dark, onToggleDark }: Props) {
     { to: "/doctor-revision", label: "📄 مراجعة الدكتور", glow: true },
     { to: "/revision", label: "📋 Final Revision" },
     { to: "/exam", label: "📝 Final Exam" },
+    { to: "/search", label: "🔍 بحث" },
+    { to: "/flashcards", label: "🃏 فلاش كاردز" },
+    { to: "/starred", label: "⭐ الصعبة" },
   ];
 
   const isActive = (to: string) => {

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { lectures } from "../data/lectureData";
+import { lectureMeta } from "../data/lectureData";
+import { lectureAnsweredCount, lecturePercent } from "../lib/progress";
 import { storage } from "../lib/storage";
 
 const colorMap: Record<string, string> = {
@@ -94,18 +95,24 @@ function ShareButtons() {
 export default function HomePage() {
   const [doneLectures, setDoneLectures] = useState<Set<number>>(() => readProgress());
   const [mcqScores, setMcqScores] = useState<Map<number, string>>(() => readScores());
+  const [, setProgressTick] = useState(0);
 
   useEffect(() => {
     function onUpdate() {
       setDoneLectures(readProgress());
       setMcqScores(readScores());
+      setProgressTick(t => t + 1);
     }
     window.addEventListener("mcq_progress_update", onUpdate);
     return () => window.removeEventListener("mcq_progress_update", onUpdate);
   }, []);
 
   const doneCount = doneLectures.size;
-  const totalCount = lectures.length;
+  const totalQuestions = lectureMeta.reduce((sum, l) => sum + l.mcqCount, 0);
+  const answeredTotal = lectureMeta.reduce(
+    (sum, l) => sum + lectureAnsweredCount(l.id, l.mcqCount), 0);
+  const overallPercent = totalQuestions === 0 ? 0 : Math.round((answeredTotal / totalQuestions) * 100);
+  const totalCount = lectureMeta.length;
 
   return (
     <div className="py-8">
@@ -212,6 +219,28 @@ export default function HomePage() {
         </Link>
       </div>
 
+      {/* Study tools */}
+      <div className="grid grid-cols-3 gap-3 mb-8">
+        <Link href="/search"
+          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 transition-all hover:-translate-y-0.5 text-center">
+          <span className="text-2xl">🔍</span>
+          <span className="font-bold text-sm text-foreground">بحث سريع</span>
+          <span className="text-[11px] text-muted-foreground arabic-text">في كل المحاضرات والأسئلة</span>
+        </Link>
+        <Link href="/flashcards"
+          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 transition-all hover:-translate-y-0.5 text-center">
+          <span className="text-2xl">🃏</span>
+          <span className="font-bold text-sm text-foreground">فلاش كاردز</span>
+          <span className="text-[11px] text-muted-foreground arabic-text">الأرقام والبصمجة</span>
+        </Link>
+        <Link href="/starred"
+          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 transition-all hover:-translate-y-0.5 text-center">
+          <span className="text-2xl">⭐</span>
+          <span className="font-bold text-sm text-foreground">الأسئلة الصعبة</span>
+          <span className="text-[11px] text-muted-foreground arabic-text">اللي علّمتها بنجمة</span>
+        </Link>
+      </div>
+
       {/* MCQ Progress */}
       <div className="mb-6 bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-4">
         <div className="flex items-center justify-between mb-2">
@@ -220,15 +249,15 @@ export default function HomePage() {
             <p className="arabic-text text-xs text-muted-foreground mt-0.5">تقدمك في أسئلة المحاضرات — تحسب تلقائياً لما تخلص MCQ كل محاضرة</p>
           </div>
           <div className="text-right">
-            <span className="text-2xl font-extrabold text-primary">{doneCount}</span>
-            <span className="text-muted-foreground font-bold text-lg">/{totalCount}</span>
-            <p className="text-xs text-muted-foreground">lectures done</p>
+            <span className="text-2xl font-extrabold text-primary">{overallPercent}%</span>
+            <p className="text-xs text-muted-foreground">{answeredTotal}/{totalQuestions} سؤال اتحل</p>
+            <p className="text-xs text-muted-foreground">{doneCount}/{totalCount} lectures done</p>
           </div>
         </div>
         <div className="h-2.5 bg-muted rounded-full overflow-hidden">
           <div
             className="h-full bg-primary rounded-full transition-all duration-700"
-            style={{ width: `${(doneCount / totalCount) * 100}%` }}
+            style={{ width: `${overallPercent}%` }}
           />
         </div>
         {doneCount === totalCount && (
@@ -261,13 +290,13 @@ export default function HomePage() {
         <span className="text-xs text-muted-foreground arabic-text">اضغط على أي محاضرة تبدأ</span>
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
-        {lectures.map(lec => {
+        {lectureMeta.map(lec => {
           const isDone = doneLectures.has(lec.id);
           const score = mcqScores.get(lec.id);
           const [correct, total] = score ? score.split("/").map(Number) : [0, 0];
           const isPerfect = isDone && correct === total;
           return (
-            <Link key={lec.id} href="/lecture/${lec.id}"
+            <Link key={lec.id} href={`/lecture/${lec.id}`}
               className={`lecture-card flex items-start gap-3 p-4 rounded-2xl border-2 bg-gradient-to-br ${colorMap[lec.color]} transition-all`}
             >
               <div className="relative flex-shrink-0">
@@ -295,9 +324,19 @@ export default function HomePage() {
                 <div className="flex flex-wrap gap-1 mt-2">
                   <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">🗺️ Mind Map</span>
                   <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">⚡ Confusion</span>
-                  <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">📝 {lec.mcqs.length} MCQ</span>
+                  <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">📝 {lec.mcqCount} MCQ</span>
                   <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">🔗 Matching</span>
                   <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">✏️ Fill</span>
+                </div>
+                <div className="mt-2.5">
+                  <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
+                    <span className="arabic-text">تقدمك في المحاضرة</span>
+                    <span className="font-bold">{lecturePercent(lec.id, lec.mcqCount)}%</span>
+                  </div>
+                  <div className="h-1.5 bg-card/70 dark:bg-card/40 rounded-full overflow-hidden">
+                    <div className="h-full bg-primary rounded-full transition-all duration-500"
+                      style={{ width: `${lecturePercent(lec.id, lec.mcqCount)}%` }} />
+                  </div>
                 </div>
               </div>
             </Link>
