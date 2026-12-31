@@ -32,6 +32,9 @@ real thing. No accounts, no downloads — just open the link and start studying.
 - **11 lectures** — Carbohydrates, Fats, Proteins, Vitamins & Minerals, Diabetes Mellitus,
   Atherosclerosis, Hypertension, Peptic Ulcer & Gallbladder Disease, Anemia, Liver Disease,
   and Obesity.
+- **Lecture diagrams** — key figures from the original lecture files (carbohydrate
+  classification, fatty-acid structures, insulin types, fatty liver, apple vs pear
+  obesity, AHA dietary guidance) inside the relevant lectures, with Arabic captions.
 - **Bilingual mind maps** — every lecture reorganized as a structured mind map in English,
   with a clear Arabic translation under each point, so the concept sticks in both languages.
 - **Common confusion points** — comparison tables for the concepts students mix up most,
@@ -69,13 +72,19 @@ real thing. No accounts, no downloads — just open the link and start studying.
 
 ## 📸 Screenshots
 
-> 📸 **Screenshots coming soon.** To add them: save PNGs as
-> `assets/screenshots/home.png`, `assets/screenshots/dark-mode.png` and
-> `assets/screenshots/doctor-revision.png`, then replace this note with:
->
-> `![Home](assets/screenshots/home.png)` ·
-> `![Dark mode](assets/screenshots/dark-mode.png)` ·
-> `![Doctor's Revision](assets/screenshots/doctor-revision.png)`
+| Home (dark mode by default) | Lecture mind map with diagram |
+| --- | --- |
+| ![Home page in dark mode](assets/screenshots/home-dark.webp) | ![Lecture mind map with a diagram from the lecture](assets/screenshots/lecture-mind-map.webp) |
+
+| Doctor's Revision — interactive questions | Flashcards |
+| --- | --- |
+| ![Doctor's Revision interactive quiz](assets/screenshots/doctor-revision.webp) | ![Flashcards for must-know numbers](assets/screenshots/flashcards.webp) |
+
+<p align="center">
+  <img src="assets/screenshots/flashcard-demo.gif" width="420" alt="Flipping a flashcard to reveal the answer" />
+  <br />
+  <em>Tap a flashcard to flip it and reveal the answer.</em>
+</p>
 
 ## 🛠️ Tech stack
 
@@ -165,6 +174,20 @@ and routing is hash-based, so refreshing or sharing a direct lecture link never 
 - **Built with AI assistance:** I designed the study structure, organized the course
   content, and directed the project; AI tools assisted with writing and refining the code
   and content. Every question and explanation was reviewed against the lecture material.
+
+## 👤 Author
+
+<div align="center">
+
+<img src="https://telegra.ph/file/19f7cbbf3959941cda6b5.jpg" width="128" alt="Hamo" />
+
+**Hamo • حـمــو**
+
+<a href="https://www.instagram.com/by_7amo/">Instagram <img src="https://cdn.simpleicons.org/instagram/E4405F" width="16" alt="Instagram" /></a>
+·
+<a href="https://t.me/api_3"><img src="https://cdn.simpleicons.org/telegram/26A5E4" width="16" alt="Telegram" /> Telegram</a>
+
+</div>
 
 ## 📄 License
 

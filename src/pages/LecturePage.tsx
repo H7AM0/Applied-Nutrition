@@ -36,6 +36,55 @@ const SECTION_META: Record<Section, { label: string; arabic: string; icon: strin
   fill:     { label: "Fill-in-Blank", arabic: "اكمل الجملة",       icon: "✏️" },
 };
 
+
+/**
+ * Helpful diagrams lifted from the original lecture files, shown at the
+ * top of the mind map. Images live in public/images/lectures/ and are
+ * lazy-loaded; the white frame keeps light-background diagrams readable
+ * in dark mode.
+ */
+const LECTURE_FIGURES: Record<number, { src: string; en: string; ar: string }[]> = {
+  1: [{ src: "images/lectures/carbohydrate-classification.webp",
+        en: "Classification of carbohydrates: simple (mono- and disaccharides) vs complex (starch, glycogen, fiber).",
+        ar: "تصنيف الكربوهيدرات: بسيطة (أحادية وثنائية السكر) ومعقدة (نشا وجليكوجين وألياف)." }],
+  2: [{ src: "images/lectures/fatty-acid-structures.webp",
+        en: "Fatty-acid structures: saturated (palmitic), monounsaturated omega-9 (oleic), polyunsaturated omega-6 (linoleic) and omega-3 (alpha-linolenic). Note where the double bonds sit.",
+        ar: "تركيب الأحماض الدهنية: مشبعة، وأحادية عدم التشبع أوميجا-9، ومتعددة أوميجا-6 وأوميجا-3. لاحظ مكان الروابط الثنائية." }],
+  5: [{ src: "images/lectures/insulin-types.webp",
+        en: "Types of insulin: onset, peak and duration for rapid, short, intermediate and long-acting insulin.",
+        ar: "أنواع الأنسولين: بداية المفعول وقمته ومدته للسريع والقصير والمتوسط وطويل المفعول." }],
+  6: [{ src: "images/lectures/aha-dietary-guidance.webp",
+        en: "AHA dietary guidance for cardiovascular health: choose plenty of vegetables and fruits, healthy proteins, whole grains and unsaturated fats; minimize added sugars, sodium and processed foods.",
+        ar: "إرشادات جمعية القلب الأمريكية لصحة القلب: خضار وفاكهة كتير، بروتين صحي، حبوب كاملة ودهون غير مشبعة؛ وقلل السكريات المضافة والصوديوم والأكل المصنّع." }],
+  10: [{ src: "images/lectures/fatty-liver.webp",
+         en: "Normal liver vs fatty liver disease — fatty deposits building up inside the liver tissue.",
+         ar: "الكبد الطبيعي مقابل الكبد الدهني — ترسّب الدهون داخل نسيج الكبد." }],
+  11: [{ src: "images/lectures/obesity-apple-pear.webp",
+         en: "Apple (central/android) vs pear (peripheral/gynoid) obesity — where the fat is stored matters for health risk.",
+         ar: "سمنة التفاحة (مركزية في البطن) مقابل سمنة الكمثرى (طرفية في الأرداف) — مكان تخزين الدهون بيفرق في الخطورة الصحية." }],
+};
+
+function LectureFigures({ lectureId }: { lectureId: number }) {
+  const figures = LECTURE_FIGURES[lectureId];
+  if (!figures) return null;
+  return (
+    <div className="space-y-4 mb-5">
+      {figures.map((fig) => (
+        <figure key={fig.src} className="bg-card border border-border rounded-2xl p-3">
+          <div className="bg-white rounded-xl p-2 dark:ring-1 dark:ring-white/10">
+            <img src={fig.src} alt={fig.en} loading="lazy" decoding="async"
+              className="w-full h-auto rounded-lg" />
+          </div>
+          <figcaption className="mt-2.5 px-1">
+            <span className="block text-sm font-medium text-foreground">🖼️ {fig.en}</span>
+            <span className="arabic-text block text-[13px] text-muted-foreground mt-0.5">{fig.ar}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function scrollTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -165,7 +214,7 @@ export default function LecturePage() {
 
       {/* Content */}
       <div className="min-h-[300px]">
-        {section === "map" && <MindMapSection nodes={lecture.mindMap} />}
+        {section === "map" && (<><LectureFigures lectureId={lecture.id} /><MindMapSection nodes={lecture.mindMap} /></>)}
         {section === "confusion" && <ConfusionSection tables={lecture.confusionTables} color={lecture.color} />}
         {section === "mcq" && (
           <QuizSection

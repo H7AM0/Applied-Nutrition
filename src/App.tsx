@@ -77,6 +77,14 @@ export default function App() {
           >
             📢 Join ECU Nursing Telegram Channel — t.me/ecu_nursing
           </a>
+          <p className="mt-4 text-xs">
+            Made with 🤍 by{" "}
+            <span className="font-semibold text-foreground">Hamo • حـمــو</span>
+            {" · "}
+            <a href="https://www.instagram.com/by_7amo/" target="_blank" rel="noreferrer" className="text-primary hover:underline font-semibold">Instagram</a>
+            {" · "}
+            <a href="https://t.me/api_3" target="_blank" rel="noreferrer" className="text-primary hover:underline font-semibold">Telegram</a>
+          </p>
         </footer>
       </div>
     </Router>
