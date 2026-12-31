@@ -43,8 +43,9 @@ real thing. No accounts, no downloads — just open the link and start studying.
   with a clear Arabic translation under each point, so the concept sticks in both languages.
 - **Common confusion points** — comparison tables for the concepts students mix up most,
   with Arabic under every row.
-- **Interactive questions per lecture** — 20 MCQ + a tap-to-match game (tap a term, then
-  its definition; correct pairs lock green, wrong taps shake) + 5 fill-in-the-blank,
+- **Interactive questions per lecture** — 20 MCQ + a dot-to-dot matching game (tap a
+  term, then its definition, and an animated line connects the dots; correct pairs
+  lock green, wrong lines flash red) + 5 fill-in-the-blank,
   with instant ✅/❌ feedback. Every MCQ (lecture quizzes, final exam, timed-exam
   mistakes report) explains in clear Arabic why the answer is correct, the keyword
   that gives it away in the exam, and why the tempting wrong option is a trap.
@@ -90,6 +91,12 @@ real thing. No accounts, no downloads — just open the link and start studying.
 | Course Map — the big picture first |  |
 | --- | --- |
 | ![Course Map page with a colour-coded card per lecture](assets/screenshots/course-map.webp) |  |
+
+<p align="center">
+  <img src="assets/screenshots/matching-demo.gif" width="360" alt="Playing the dot-to-dot matching game on mobile: tapping a term and its definition draws a green line between the dots" />
+  <br />
+  <em>The matching game — tap a term, tap its definition, and the line draws itself between the dots.</em>
+</p>
 
 <p align="center">
   <img src="assets/screenshots/salah-card-demo.gif" width="420" alt="The salah card with its rotating glowing border; tapping it cross-fades to a dua" />
