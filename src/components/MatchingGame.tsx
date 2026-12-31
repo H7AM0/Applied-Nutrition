@@ -131,21 +131,21 @@ export default function MatchingGame({ q, title, onComplete }: {
   }
 
   const btnBase =
-    "relative w-full min-h-[44px] text-left text-[13px] leading-snug sm:text-sm rounded-xl border px-2.5 py-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-primary";
+    "relative overflow-visible w-full min-h-[48px] text-left text-[13px] leading-snug sm:text-sm rounded-xl border px-2.5 py-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-primary";
   const dotBase =
-    "pointer-events-none absolute top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-2 transition-colors";
+    "pointer-events-none absolute top-1/2 z-30 block h-4 w-4 -translate-y-1/2 rounded-full border-[3px] shadow-[0_0_0_3px_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.45)] transition-colors";
 
   function dotClass(state: "idle" | "selected" | "matched" | "wrong") {
     switch (state) {
       case "matched": return "border-green-500 bg-green-500";
       case "selected": return "match-dot-pulse border-primary bg-primary";
       case "wrong": return "border-red-500 bg-red-500";
-      default: return "border-muted-foreground/60 bg-card";
+      default: return "border-sky-400 bg-white";
     }
   }
 
   return (
-    <div className="border border-border rounded-xl p-3 sm:p-4 bg-card overflow-hidden">
+    <div className="border border-border rounded-xl p-3 sm:p-4 bg-card overflow-visible">
       <div className="flex items-start justify-between gap-2 mb-1">
         <p className="font-semibold text-sm text-primary">🔗 {title}</p>
         <button onClick={restart}
@@ -169,7 +169,7 @@ export default function MatchingGame({ q, title, onComplete }: {
       {/* Board: two columns + SVG lines in the middle gutter */}
       <div ref={boardRef} className="relative">
         {board.w > 0 && (
-          <svg className="pointer-events-none absolute inset-0 z-[5]"
+          <svg className="pointer-events-none absolute inset-0 z-20 overflow-visible" style={{ overflow: "visible" }}
             width={board.w} height={board.h}
             viewBox={`0 0 ${board.w} ${board.h}`}
             aria-hidden="true">
@@ -179,21 +179,29 @@ export default function MatchingGame({ q, title, onComplete }: {
               if (!a || !b) return null;
               return (
                 <path key={`ok-${pair}`} d={curve(a, b)} fill="none"
-                  stroke="#22c55e" strokeWidth={2.5} strokeLinecap="round"
+                  stroke="#22c55e" strokeWidth={3.5} style={{ filter: "drop-shadow(0 0 4px rgba(34,197,94,0.8))" }} strokeLinecap="round"
                   pathLength={100} className="match-line-draw" />
               );
             })}
             {wrong && leftPts[wrong.from] && rightPts.get(wrong.to) && (
               <path key={`bad-${wrong.key}`}
                 d={curve(leftPts[wrong.from], rightPts.get(wrong.to)!)}
-                fill="none" stroke="#ef4444" strokeWidth={2.5}
+                fill="none" stroke="#ef4444" strokeWidth={3.5}
                 strokeLinecap="round" strokeDasharray="5 4"
                 className="match-line-wrong" />
             )}
+            {[...matched].flatMap(pair => {
+              const a = leftPts[pair]; const b = rightPts.get(pair);
+              if (!a || !b) return [];
+              return [
+                <circle key={`da-${pair}`} cx={a.x} cy={a.y} r={8} fill="#22c55e" stroke="#ffffff" strokeWidth={3} />,
+                <circle key={`db-${pair}`} cx={b.x} cy={b.y} r={8} fill="#22c55e" stroke="#ffffff" strokeWidth={3} />,
+              ];
+            })}
           </svg>
         )}
 
-        <div className="grid grid-cols-2 gap-9 sm:gap-14">
+        <div className="grid grid-cols-2 gap-12 sm:gap-24" style={{ columnGap: "clamp(3rem, 8vw, 6rem)" }}>
           <div className="space-y-2" role="group" aria-label="المصطلحات">
             {q.pairs.map((pair, i) => {
               const isMatched = matched.has(i);
@@ -204,7 +212,7 @@ export default function MatchingGame({ q, title, onComplete }: {
                   ref={el => { leftRefs.current[i] = el; }}
                   aria-pressed={isSelected}
                   onClick={() => setSelected(isSelected ? null : i)}
-                  className={`${btnBase} font-semibold ${
+                  className={`${btnBase} pr-5 font-semibold ${
                     isMatched
                       ? "border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-700 text-green-800 dark:text-green-300 opacity-80"
                       : isSelected
@@ -212,8 +220,8 @@ export default function MatchingGame({ q, title, onComplete }: {
                         : "border-border text-foreground hover:border-primary"
                   }`}>
                   {pair.left} {isMatched && <span aria-label="صح">✅</span>}
-                  <span aria-hidden="true"
-                    className={`${dotBase} -right-[8px] ${dotClass(
+                  <span aria-hidden="true" style={{ width: 16, height: 16, right: -9 }}
+                    className={`${dotBase} -right-[9px] ${dotClass(
                       isMatched ? "matched" : isWrongFrom ? "wrong" : isSelected ? "selected" : "idle")}`} />
                 </button>
               );
@@ -230,15 +238,15 @@ export default function MatchingGame({ q, title, onComplete }: {
                     else rightRefs.current.delete(r.pair);
                   }}
                   onClick={() => tapRight(r.pair)}
-                  className={`${btnBase} ${
+                  className={`${btnBase} pl-5 ${
                     isMatched
                       ? "border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-700 text-green-800 dark:text-green-300 opacity-80"
                       : isWrong
                         ? "match-shake border-red-400 bg-red-50 dark:bg-red-950 dark:border-red-700 text-red-800 dark:text-red-300"
                         : "border-border text-foreground hover:border-primary disabled:opacity-70"
                   }`}>
-                  <span aria-hidden="true"
-                    className={`${dotBase} -left-[8px] ${dotClass(
+                  <span aria-hidden="true" style={{ width: 16, height: 16, left: -9 }}
+                    className={`${dotBase} -left-[9px] ${dotClass(
                       isMatched ? "matched" : isWrong ? "wrong" : "idle")}`} />
                   {r.text} {isMatched && <span aria-label="صح">✅</span>}
                 </button>
