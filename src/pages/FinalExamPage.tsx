@@ -1,0 +1,270 @@
+import { useState, useCallback } from "react";
+import { finalExamMCQs, finalExamFills, finalExamMatching } from "../data/finalExamData";
+import type { MCQuestion, FillQuestion, MatchQuestion } from "../data/lectureData";
+
+function ExamMCQ({ q, idx, onAnswer }: { q: MCQuestion; idx: number; onAnswer: (correct: boolean) => void }) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const answered = selected !== null;
+
+  function choose(oi: number) {
+    if (answered) return;
+    setSelected(oi);
+    onAnswer(oi === q.correct);
+  }
+
+  return (
+    <div className="border border-border rounded-xl p-4 bg-card">
+      <p className="font-medium text-sm mb-3">
+        <span className="text-primary font-bold mr-1">Q{idx + 1}.</span>
+        {q.question}
+      </p>
+      <div className="space-y-2">
+        {q.options.map((opt, oi) => {
+          let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-all ";
+          if (!answered) cls += "border-border hover:border-primary hover:bg-primary/5";
+          else if (oi === q.correct) cls += "border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-700 text-green-800 dark:text-green-300 font-medium";
+          else if (oi === selected) cls += "border-red-400 bg-red-50 dark:bg-red-950 dark:border-red-700 text-red-800 dark:text-red-300";
+          else cls += "border-border text-muted-foreground";
+          return (
+            <div key={oi} className={cls} onClick={() => choose(oi)}>
+              <span className="font-bold mr-2">{String.fromCharCode(65 + oi)}.</span>
+              {opt}
+              {answered && oi === q.correct && <span className="ml-2">✅</span>}
+              {answered && oi === selected && oi !== q.correct && <span className="ml-2">❌</span>}
+            </div>
+          );
+        })}
+      </div>
+      {answered && (
+        <div className={`mt-3 p-3 rounded-lg text-sm ${selected === q.correct ? "bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-700 text-green-800 dark:text-green-300" : "bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-700 text-red-800 dark:text-red-300"}`}>
+          {selected === q.correct ? "✅ Correct! " : `❌ Correct answer: ${String.fromCharCode(65 + q.correct)}. `}
+          <span className="font-medium">{q.explanation}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ExamFill({ q, idx, onAnswer }: { q: FillQuestion; idx: number; onAnswer: (correct: boolean) => void }) {
+  const [val, setVal] = useState("");
+  const [checked, setChecked] = useState(false);
+  const isCorrect = val.trim().toLowerCase() === q.answer.toLowerCase();
+  const parts = q.sentence.split("________");
+
+  function check() {
+    if (checked || !val.trim()) return;
+    setChecked(true);
+    onAnswer(isCorrect);
+  }
+
+  return (
+    <div className="border border-border rounded-xl p-4 bg-card">
+      <p className="font-medium text-sm mb-2">
+        <span className="text-primary font-bold mr-1">F{idx + 1}.</span>
+        {parts[0]}
+        <input
+          disabled={checked}
+          value={val}
+          onChange={e => setVal(e.target.value)}
+          onKeyDown={e => e.key === "Enter" && check()}
+          placeholder={q.hint ? `hint: ${q.hint}…` : "your answer…"}
+          className={`inline-block w-32 mx-1 px-2 py-0.5 border-b-2 text-sm bg-transparent focus:outline-none ${
+            checked ? (isCorrect ? "border-green-500 text-green-700 dark:text-green-400" : "border-red-500 text-red-700 dark:text-red-400") : "border-primary text-foreground"
+          }`}
+        />
+        {parts[1]}
+      </p>
+      {!checked && val.trim() && (
+        <button onClick={check} className="px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-xs font-semibold hover:bg-primary/90 transition-colors">
+          Check
+        </button>
+      )}
+      {checked && (
+        <div className={`mt-2 p-2 rounded-lg text-sm ${isCorrect ? "bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-700 text-green-800 dark:text-green-300" : "bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-700 text-red-800 dark:text-red-300"}`}>
+          {isCorrect ? "✅ Correct!" : `❌ Answer: "${q.answer}"`}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ExamMatch({ q, idx, onAnswer }: { q: MatchQuestion; idx: number; onAnswer: (score: number, total: number) => void }) {
+  const shuffled = useCallback(() => {
+    const rights = [...q.pairs.map(p => p.right)];
+    for (let i = rights.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rights[i], rights[j]] = [rights[j], rights[i]];
+    }
+    return rights;
+  }, [q]);
+  const [shuffledRights] = useState(shuffled);
+  const [selections, setSelections] = useState<Record<number, string>>({});
+  const [checked, setChecked] = useState(false);
+  const allAnswered = q.pairs.every((_, i) => selections[i]);
+
+  function check() {
+    if (!allAnswered || checked) return;
+    setChecked(true);
+    const correct = q.pairs.filter((p, i) => selections[i] === p.right).length;
+    onAnswer(correct, q.pairs.length);
+  }
+
+  return (
+    <div className="border border-border rounded-xl p-4 bg-card">
+      <p className="font-semibold text-sm text-primary mb-3">
+        🔗 Matching Set {idx + 1} — Match each item to its correct description
+      </p>
+      <div className="space-y-2 mb-3">
+        {q.pairs.map((pair, i) => {
+          const sel = selections[i];
+          const correct = sel === pair.right;
+          return (
+            <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border ${checked ? (correct ? "border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-950" : "border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-950") : "border-border"}`}>
+              <span className="text-sm font-semibold w-5/12 text-foreground">{pair.left}</span>
+              <span className="text-muted-foreground text-xs">→</span>
+              <select
+                disabled={checked}
+                value={sel ?? ""}
+                onChange={e => setSelections(s => ({ ...s, [i]: e.target.value }))}
+                className="flex-1 text-sm border border-border rounded-lg px-2 py-1.5 bg-card text-foreground focus:outline-none focus:border-primary"
+              >
+                <option value="">-- select --</option>
+                {shuffledRights.map((r, ri) => <option key={ri} value={r}>{r}</option>)}
+              </select>
+              {checked && (correct ? <span className="flex-shrink-0">✅</span> : <span className="flex-shrink-0">❌</span>)}
+            </div>
+          );
+        })}
+      </div>
+      {checked && (
+        <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-700 rounded-lg p-3 text-sm text-blue-800 dark:text-blue-300 mb-2">
+          <strong>Answer Key:</strong>
+          {q.pairs.map((p, i) => (
+            <div key={i} className="mt-0.5">• {p.left} → <span className="font-medium">{p.right}</span></div>
+          ))}
+        </div>
+      )}
+      {!checked && (
+        <button onClick={check} disabled={!allAnswered}
+          className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-semibold disabled:opacity-40 hover:bg-primary/90 transition-colors">
+          Check Answers
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ScoreBanner({ correct, total }: { correct: number; total: number }) {
+  const pct = total === 0 ? 0 : Math.round((correct / total) * 100);
+  const grade = pct >= 90 ? "🏆 Excellent!" : pct >= 75 ? "✅ Good!" : pct >= 60 ? "📚 Pass — keep studying" : "❌ Needs more revision";
+  const color = pct >= 90 ? "bg-green-500" : pct >= 75 ? "bg-blue-500" : pct >= 60 ? "bg-amber-500" : "bg-red-500";
+  return (
+    <div className="sticky top-16 z-30 bg-card border-b border-border shadow-sm">
+      <div className="max-w-5xl mx-auto px-4 py-2 flex items-center gap-3">
+        <div className="flex-1">
+          <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
+            <span>Score: {correct}/{total} questions answered</span>
+            <span className="font-bold text-foreground">{pct}% {grade}</span>
+          </div>
+          <div className="h-2 bg-muted rounded-full overflow-hidden">
+            <div className={`h-full ${color} animate-progress rounded-full transition-all duration-500`} style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function FinalExamPage() {
+  const [mcqScores, setMcqScores] = useState<(boolean | null)[]>(Array(finalExamMCQs.length).fill(null));
+  const [fillScores, setFillScores] = useState<(boolean | null)[]>(Array(finalExamFills.length).fill(null));
+  const [matchScores, setMatchScores] = useState<{ correct: number; total: number }[]>(
+    finalExamMatching.map(m => ({ correct: 0, total: m.pairs.length }))
+  );
+  const [tab, setTab] = useState<"mcq" | "fill" | "match">("mcq");
+
+  function answerMCQ(idx: number, correct: boolean) {
+    setMcqScores(s => { const n = [...s]; n[idx] = correct; return n; });
+  }
+  function answerFill(idx: number, correct: boolean) {
+    setFillScores(s => { const n = [...s]; n[idx] = correct; return n; });
+  }
+  function answerMatch(idx: number, correct: number, total: number) {
+    setMatchScores(s => { const n = [...s]; n[idx] = { correct, total }; return n; });
+  }
+
+  const mcqCorrect = mcqScores.filter(s => s === true).length;
+  const mcqAnswered = mcqScores.filter(s => s !== null).length;
+  const fillCorrect = fillScores.filter(s => s === true).length;
+  const fillAnswered = fillScores.filter(s => s !== null).length;
+  const matchCorrect = matchScores.reduce((sum, m) => sum + m.correct, 0);
+  const matchTotal = matchScores.reduce((sum, m) => sum + m.total, 0);
+  const totalCorrect = mcqCorrect + fillCorrect + matchCorrect;
+  const totalPossible = finalExamMCQs.length + finalExamFills.length + matchTotal;
+
+  const tabs = [
+    { key: "mcq" as const, label: `📝 MCQ (${finalExamMCQs.length})`, sub: `${mcqCorrect}/${mcqAnswered} correct` },
+    { key: "fill" as const, label: `✏️ Fill-in-Blank (${finalExamFills.length})`, sub: `${fillCorrect}/${fillAnswered} correct` },
+    { key: "match" as const, label: `🔗 Matching (${finalExamMatching.length} sets)`, sub: `${matchCorrect}/${matchTotal} correct` },
+  ];
+
+  return (
+    <div className="pb-8">
+      <div className="py-6 text-center">
+        <div className="text-4xl mb-2">📝</div>
+        <h1 className="text-2xl font-extrabold text-primary mb-1">Final Exam</h1>
+        <p className="arabic-text text-muted-foreground text-sm">الامتحان النهائي — Applied Nutrition</p>
+        <p className="text-sm text-muted-foreground mt-2">
+          {finalExamMCQs.length} MCQ • {finalExamFills.length} Fill-in-Blank • {finalExamMatching.length} Matching Sets
+        </p>
+        <p className="text-xs text-muted-foreground mt-1">Covers all 11 lectures • Instant feedback on every answer</p>
+      </div>
+
+      <ScoreBanner correct={totalCorrect} total={totalPossible} />
+
+      <div className="flex gap-1 my-4 bg-muted p-1 rounded-xl overflow-x-auto">
+        {tabs.map(t => (
+          <button key={t.key}
+            onClick={() => setTab(t.key)}
+            className={`flex-1 min-w-fit py-2.5 px-3 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+              tab === t.key ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <div>{t.label}</div>
+            <div className="opacity-70 text-xs">{t.sub}</div>
+          </button>
+        ))}
+      </div>
+
+      {tab === "mcq" && (
+        <div className="space-y-4">
+          {finalExamMCQs.map((q, i) => (
+            <ExamMCQ key={q.id} q={q} idx={i} onAnswer={correct => answerMCQ(i, correct)} />
+          ))}
+        </div>
+      )}
+      {tab === "fill" && (
+        <div className="space-y-4">
+          {finalExamFills.map((q, i) => (
+            <ExamFill key={q.id} q={q} idx={i} onAnswer={correct => answerFill(i, correct)} />
+          ))}
+        </div>
+      )}
+      {tab === "match" && (
+        <div className="space-y-4">
+          {finalExamMatching.map((q, i) => (
+            <ExamMatch key={q.id} q={q} idx={i} onAnswer={(correct, total) => answerMatch(i, correct, total)} />
+          ))}
+        </div>
+      )}
+
+      <div className="mt-8 text-center bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
+        <p className="font-bold text-foreground mb-1">📱 Prepared by ECU Nursing</p>
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0088cc] text-white rounded-xl font-semibold hover:bg-[#0077b5] transition-colors">
+          Join → t.me/ecu_nursing
+        </a>
+      </div>
+    </div>
+  );
+}
