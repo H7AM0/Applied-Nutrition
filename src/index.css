@@ -109,11 +109,6 @@
   border-radius: calc(1rem - 3px);
 }
 
-/* Doctor's revision card: a soft static highlight (no animated
-   box-shadow — that repaints every frame and lags on phones). */
-.glow-btn {
-  box-shadow: 0 4px 18px rgba(251, 191, 36, 0.35);
-}
 
 /* Progress bars animate with scaleX (compositor-only, no layout). */
 .progress-fill {
@@ -163,15 +158,6 @@
   animation: pageFadeIn 0.25s ease-out forwards;
 }
 
-/* Subtle New Year sparkles */
-.ny-sparkles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.ny-sparkles span { position:absolute; color:#f59e0b; opacity:.55; font-size:14px; animation: nyTwinkle 2.6s ease-in-out infinite; }
-.ny-sparkles span:nth-child(1){ top:2%; left:8%; }
-.ny-sparkles span:nth-child(2){ top:10%; right:12%; animation-delay:.5s; color:#38bdf8; }
-.ny-sparkles span:nth-child(3){ top:22%; left:18%; animation-delay:1s; }
-.ny-sparkles span:nth-child(4){ top:6%; right:28%; animation-delay:1.4s; color:#38bdf8; }
-.ny-sparkles span:nth-child(5){ top:30%; right:6%; animation-delay:.8s; }
-@keyframes nyTwinkle { 0%,100%{ opacity:.15; transform:scale(.8);} 50%{ opacity:.7; transform:scale(1.15);} }
 
 
 
@@ -192,12 +178,45 @@
 }
 .card-enter { animation: cardEnter 0.35s ease-out both; }
 
-/* Tap-to-flip salah/dua card (transform-only 3D flip). */
-.flip-card { perspective: 900px; }
+/* Tap-to-flip card (salah/dua + flashcards).
+   Noticeable, elegant 3D flip: deep perspective, preserve-3d,
+   backface hidden, 720ms ease with a slight mid-flip scale via
+   the shadow/tilt wrapper. Transform-only, so no layout jump. */
+.flip-card { perspective: 1200px; -webkit-tap-highlight-color: transparent; }
+.flip-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+}
 .flip-inner {
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.4, 0.1, 0.2, 1);
+  transition: transform 0.72s cubic-bezier(0.22, 0.9, 0.28, 1.08);
+  will-change: transform;
+}
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.flip-back {
+  position: absolute; inset: 0;
+  transform: rotateY(180deg) translateZ(0);
+}
+.flip-card .salah-border,
+.flashcard-face {
+  box-shadow: 0 6px 24px rgba(2, 132, 199, 0.18);
+  transition: box-shadow 0.35s ease;
+}
+.flip-card:hover .salah-border,
+.flip-card:focus-visible .salah-border {
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.28);
+}
+.flip-hint { animation: flipHintPulse 2.2s ease-in-out infinite; }
+@keyframes flipHintPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
 }
 .flip-inner.flipped { transform: rotateY(180deg); }
 .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -210,14 +229,16 @@
 .progress-ring { transform: rotate(-90deg); flex-shrink: 0; }
 .progress-ring-value { transition: stroke-dashoffset 0.7s ease-out; }
 
-/* Respect reduced motion everywhere, not just the sparkles. */
+/* Respect reduced motion everywhere, everywhere. */
 @media (prefers-reduced-motion: reduce) {
-  .ny-sparkles span,
   .prayer-border,
   .salah-border,
   .page-fade-in,
   .card-enter { animation: none; }
+  .flip-hint { animation: none; }
   .flip-inner,
+  .flip-tilt,
+  .flip-hint,
   .card-lift,
   .progress-fill,
   .progress-ring-value,

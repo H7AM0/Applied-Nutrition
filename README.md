@@ -40,7 +40,9 @@ real thing. No accounts, no downloads — just open the link and start studying.
 - **Common confusion points** — comparison tables for the concepts students mix up most,
   with Arabic under every row.
 - **Interactive questions per lecture** — 20 MCQ + a 5-pair matching table + 5 fill-in-the-blank,
-  with instant ✅/❌ feedback, the correct answer, and why it is correct.
+  with instant ✅/❌ feedback. Every MCQ (lecture quizzes, final exam, timed-exam
+  mistakes report) explains in clear Arabic why the answer is correct, the keyword
+  that gives it away in the exam, and why the tempting wrong option is a trap.
   (220 MCQ, 55 matching pairs, and 55 fill-in-the-blank across the course.)
 - **Doctor's Revision (مراجعة الدكتور)** — 115 questions from the doctor's revision session,
   solved interactively in the site with Arabic explanations. The 18 questions the doctor
@@ -58,7 +60,7 @@ real thing. No accounts, no downloads — just open the link and start studying.
   question in Arabic or English, with grouped results that jump to the right place.
 - **Timed exam mode (امتحان بمؤقت)** — the 50 MCQ final exam against the clock
   (30/45/60/90 minutes), auto-submit at zero, final score and a full mistakes report.
-- **Flashcards (فلاش كاردز)** — tap-to-flip cards for must-know numbers and
+- **Flashcards (فلاش كاردز)** — tap-to-flip 3D cards for must-know numbers and
   memorization (بصمجة) items, with shuffle and know / don't-know tracking.
 - **Hard-question stars (⭐)** — bookmark any tricky question while solving and
   review them all in one place before the exam.
@@ -81,9 +83,9 @@ real thing. No accounts, no downloads — just open the link and start studying.
 | ![Doctor's Revision interactive quiz](assets/screenshots/doctor-revision.webp) | ![Flashcards for must-know numbers](assets/screenshots/flashcards.webp) |
 
 <p align="center">
-  <img src="assets/screenshots/flashcard-demo.gif" width="420" alt="Flipping a flashcard to reveal the answer" />
+  <img src="assets/screenshots/flip-card-demo.gif" width="420" alt="Tapping the salah card to flip it and reveal a dua" />
   <br />
-  <em>Tap a flashcard to flip it and reveal the answer.</em>
+  <em>Tap the card to flip it — the salah/dua card on the home page (flashcards flip the same way).</em>
 </p>
 
 ## 🛠️ Tech stack

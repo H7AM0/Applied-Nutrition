@@ -23,7 +23,7 @@ function ExamMCQ({ q, idx, onAnswer }: { q: MCQuestion; idx: number; onAnswer: (
         <StarButton item={{
           key: `exam:${q.id}`, source: "Final Exam MCQ", href: "/exam",
           question: q.question, options: q.options, correct: q.correct,
-          answer: q.options[q.correct] ?? "", explanation: q.explanation,
+          answer: q.options[q.correct] ?? "", explanation: q.explanationAr ? `${q.explanation}\n${q.explanationAr}` : q.explanation,
         }} />
       </div>
       <div className="space-y-2">
@@ -285,7 +285,7 @@ function TimedExam() {
                   <StarButton item={{
                     key: `exam:${q.id}`, source: "Final Exam MCQ", href: "/exam",
                     question: q.question, options: q.options, correct: q.correct,
-                    answer: q.options[q.correct] ?? "", explanation: q.explanation,
+                    answer: q.options[q.correct] ?? "", explanation: q.explanationAr ? `${q.explanation}\n${q.explanationAr}` : q.explanation,
                   }} />
                 </div>
                 <p className="text-sm text-red-600 dark:text-red-400">
@@ -295,6 +295,7 @@ function TimedExam() {
                   ✅ الصح: {String.fromCharCode(65 + q.correct)}. {q.options[q.correct]}
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">{q.explanation}</p>
+                {q.explanationAr && <p className="arabic-text text-sm mt-1.5 leading-relaxed">{q.explanationAr}</p>}
               </div>
             ))}
           </div>

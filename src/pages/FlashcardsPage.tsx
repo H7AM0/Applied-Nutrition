@@ -126,22 +126,22 @@ export default function FlashcardsPage() {
           </p>
           <button
             onClick={() => setFlipped(f => !f)}
-            className="flashcard w-full min-h-[260px] rounded-3xl border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 p-6 text-center shadow-sm hover:shadow-md transition-shadow"
-            aria-label="Flip flashcard"
+            className="flip-card block w-full text-center cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            aria-label="Flip flashcard — اضغط على الكارت"
+            aria-pressed={flipped}
           >
-            {!flipped ? (
-              <div>
-                <div className="text-lg font-extrabold text-foreground leading-relaxed">{card.front}</div>
-                {card.frontSub && <p className="arabic-text text-sm text-muted-foreground mt-3">{card.frontSub}</p>}
-                <p className="arabic-text text-xs text-primary mt-6 font-semibold">👆 دوس عشان تشوف الإجابة</p>
-              </div>
-            ) : (
-              <div>
-                <div className="text-xl font-extrabold text-green-700 dark:text-green-400 leading-relaxed">{card.back}</div>
-                {card.backSub && <p className="arabic-text text-sm text-muted-foreground mt-3 leading-relaxed">{card.backSub}</p>}
-                <p className="arabic-text text-xs text-primary mt-6 font-semibold">👆 دوس عشان ترجع للسؤال</p>
-              </div>
-            )}
+            <span className={`flip-inner block ${flipped ? "flipped" : ""}`}>
+              <span className="flip-face flashcard-face flex min-h-[260px] flex-col items-center justify-center rounded-3xl border-2 border-primary/30 bg-card p-6">
+                <span className="text-lg font-extrabold text-foreground leading-relaxed">{card.front}</span>
+                {card.frontSub && <span className="arabic-text block text-sm text-muted-foreground mt-3">{card.frontSub}</span>}
+                <span className="arabic-text flip-hint block text-xs text-primary mt-6 font-semibold">اضغط على الكارت عشان تشوف الإجابة 👆</span>
+              </span>
+              <span className="flip-face flip-back flashcard-face flex min-h-[260px] flex-col items-center justify-center rounded-3xl border-2 border-green-600/40 bg-card p-6" aria-hidden={!flipped}>
+                <span className="text-xl font-extrabold text-green-700 dark:text-green-400 leading-relaxed">{card.back}</span>
+                {card.backSub && <span className="arabic-text block text-sm text-muted-foreground mt-3 leading-relaxed">{card.backSub}</span>}
+                <span className="arabic-text block text-xs text-primary mt-6 font-semibold">اضغط على الكارت عشان ترجع للسؤال</span>
+              </span>
+            </span>
           </button>
 
           <div className="flex gap-2 mt-4">

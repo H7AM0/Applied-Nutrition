@@ -6,66 +6,110 @@ interface Props {
   onToggleDark: () => void;
 }
 
+/*
+ * Short, logical navigation:
+ *   Home · مراجعة الدكتور · Final Revision · Final Exam · أدوات ▾ · Telegram
+ * Search / flashcards / starred live under "أدوات" so the bar never crowds,
+ * especially on mobile.
+ */
+const mainLinks = [
+  { to: "/", label: "Home" },
+  { to: "/doctor-revision", label: "مراجعة الدكتور" },
+  { to: "/revision", label: "Final Revision" },
+  { to: "/exam", label: "Final Exam" },
+];
+
+const toolLinks = [
+  { to: "/search", label: "🔍 بحث سريع" },
+  { to: "/flashcards", label: "🃏 فلاش كاردز" },
+  { to: "/starred", label: "⭐ الأسئلة الصعبة" },
+];
+
 export default function Navigation({ dark, onToggleDark }: Props) {
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
 
-  const links = [
-    { to: "/", label: "🏠 Home" },
-    { to: "/doctor-revision", label: "📄 مراجعة الدكتور", glow: true },
-    { to: "/revision", label: "📋 Final Revision" },
-    { to: "/exam", label: "📝 Final Exam" },
-    { to: "/search", label: "🔍 بحث" },
-    { to: "/flashcards", label: "🃏 فلاش كاردز" },
-    { to: "/starred", label: "⭐ الصعبة" },
-  ];
+  const isActive = (to: string) =>
+    to === "/" ? location === "/" : location.startsWith(to);
+  const toolActive = toolLinks.some(l => isActive(l.to));
 
-  const isActive = (to: string) => {
-    if (to === "/") return location === "/";
-    return location.startsWith(to);
-  };
+  const linkClass = (active: boolean) =>
+    `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+      active
+        ? "bg-primary text-primary-foreground"
+        : "text-muted-foreground hover:text-foreground hover:bg-muted"
+    }`;
+
+  const darkToggle = (
+    <button
+      onClick={onToggleDark}
+      className="px-2.5 py-1.5 rounded-lg text-sm bg-muted text-foreground hover:bg-border transition-colors"
+      title={dark ? "الوضع النهاري" : "الوضع الليلي"}
+      aria-label="Toggle dark mode — الوضع الليلي"
+    >
+      {dark ? "☀️" : "🌙"}
+    </button>
+  );
 
   return (
     <nav className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
-      <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 font-bold text-primary text-lg">
+      <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <Link href="/" className="flex items-center gap-2 font-bold text-primary text-base sm:text-lg whitespace-nowrap">
           🥗 ECU Applied Nutrition
         </Link>
 
         {/* Desktop */}
-        <div className="hidden sm:flex items-center gap-1">
-          {links.map(l => (
-            <Link key={l.to} href={l.to}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive(l.to)
-                  ? "bg-primary text-primary-foreground"
-                  : l.glow
-                    ? "text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950 font-semibold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-              }`}
-            >
+        <div className="hidden md:flex items-center gap-1">
+          {mainLinks.map(l => (
+            <Link key={l.to} href={l.to} className={linkClass(isActive(l.to))}>
               {l.label}
             </Link>
           ))}
+
+          <div className="relative">
+            <button
+              onClick={() => setToolsOpen(o => !o)}
+              onBlur={() => setTimeout(() => setToolsOpen(false), 150)}
+              aria-haspopup="menu"
+              aria-expanded={toolsOpen}
+              className={linkClass(toolActive)}
+            >
+              أدوات ▾
+            </button>
+            {toolsOpen && (
+              <div role="menu"
+                className="absolute right-0 top-full mt-1 w-48 bg-card border border-border rounded-xl shadow-lg p-1.5 z-50">
+                {toolLinks.map(l => (
+                  <Link key={l.to} href={l.to} onClick={() => setToolsOpen(false)}
+                    className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      isActive(l.to)
+                        ? "bg-primary text-primary-foreground"
+                        : "text-foreground hover:bg-muted"
+                    }`}>
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
           <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-            className="ml-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
-            📱 Telegram
+            className="ml-1 px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
+            Telegram
           </a>
-          <button
-            onClick={onToggleDark}
-            className="ml-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-muted text-foreground hover:bg-border transition-colors"
-            title={dark ? "الوضع النهاري" : "الوضع الليلي"} aria-label="Toggle dark mode — الوضع الليلي"
-          >
-            {dark ? "☀️" : "🌙"}
-          </button>
+          {darkToggle}
         </div>
 
-        {/* Mobile: dark toggle + hamburger */}
-        <div className="sm:hidden flex items-center gap-2">
-          <button onClick={onToggleDark} className="p-2 rounded-lg hover:bg-muted text-lg">
-            {dark ? "☀️" : "🌙"}
-          </button>
-          <button className="p-2 rounded-lg hover:bg-muted" onClick={() => setMobileOpen(o => !o)}>
+        {/* Mobile */}
+        <div className="md:hidden flex items-center gap-2">
+          {darkToggle}
+          <button
+            className="p-2 rounded-lg hover:bg-muted"
+            onClick={() => setMobileOpen(o => !o)}
+            aria-label="القائمة"
+            aria-expanded={mobileOpen}
+          >
             <div className="w-5 h-0.5 bg-foreground mb-1"></div>
             <div className="w-5 h-0.5 bg-foreground mb-1"></div>
             <div className="w-5 h-0.5 bg-foreground"></div>
@@ -75,24 +119,34 @@ export default function Navigation({ dark, onToggleDark }: Props) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="sm:hidden bg-card border-t border-border px-4 pb-4 pt-2 space-y-1">
-          {links.map(l => (
+        <div className="md:hidden bg-card border-t border-border px-4 pb-4 pt-2 space-y-1">
+          {mainLinks.map(l => (
             <Link key={l.to} href={l.to} onClick={() => setMobileOpen(false)}
               className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive(l.to)
                   ? "bg-primary text-primary-foreground"
-                  : l.glow
-                    ? "text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950 font-semibold"
-                    : "text-muted-foreground hover:bg-muted"
-              }`}
-            >
+                  : "text-foreground hover:bg-muted"
+              }`}>
+              {l.label}
+            </Link>
+          ))}
+          <p className="arabic-text px-3 pt-2 pb-0.5 text-[11px] font-bold text-muted-foreground">
+            أدوات المذاكرة
+          </p>
+          {toolLinks.map(l => (
+            <Link key={l.to} href={l.to} onClick={() => setMobileOpen(false)}
+              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive(l.to)
+                  ? "bg-primary text-primary-foreground"
+                  : "text-foreground hover:bg-muted"
+              }`}>
               {l.label}
             </Link>
           ))}
           <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
             onClick={() => setMobileOpen(false)}
             className="block px-3 py-2 rounded-lg text-sm font-medium bg-[#0077b5] text-white">
-            📱 Join Telegram Channel
+            📢 Join Telegram Channel
           </a>
         </div>
       )}

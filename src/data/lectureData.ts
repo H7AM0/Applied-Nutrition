@@ -27,6 +27,8 @@ export interface MCQuestion {
   options: string[];
   correct: number;
   explanation: string;
+  /** Clear Arabic explanation: why correct, how to recognize it, the trap. */
+  explanationAr?: string;
 }
 
 export interface MatchQuestion {

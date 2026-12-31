@@ -41,7 +41,7 @@ function MCQBlock({
           source: lectureId ? `Lecture ${lectureId} MCQ` : "Quiz",
           href: lectureId ? `/lecture/${lectureId}` : "/exam",
           question: q.question, options: q.options, correct: q.correct,
-          answer: q.options[q.correct] ?? "", explanation: q.explanation,
+          answer: q.options[q.correct] ?? "", explanation: q.explanationAr ? `${q.explanation}\n${q.explanationAr}` : q.explanation,
         }} />
       </div>
       <div className="space-y-2">
@@ -72,6 +72,9 @@ function MCQBlock({
           : "bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-700 text-red-800 dark:text-red-300"}`}>
           {selected === q.correct ? "✅ Correct! " : `❌ Incorrect. Correct answer: ${String.fromCharCode(65 + q.correct)}. `}
           <span className="font-medium">{q.explanation}</span>
+          {q.explanationAr && (
+            <span className="arabic-text block mt-2 leading-relaxed font-medium">{q.explanationAr}</span>
+          )}
         </div>
       )}
     </div>
