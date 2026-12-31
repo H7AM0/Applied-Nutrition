@@ -3,6 +3,7 @@ import type { MCQuestion, MatchQuestion, FillQuestion } from "../data/lectureDat
 import { storage } from "../lib/storage";
 import StarButton from "./StarButton";
 import { recordAnswered } from "../lib/progress";
+import MatchingGame from "./MatchingGame";
 
 function saveMcqProgress(lectureId: number, correct: number, total: number) {
   try {
@@ -150,71 +151,6 @@ function MCQSet({ mcqs, lectureId }: { mcqs: MCQuestion[]; lectureId?: number })
   );
 }
 
-function MatchingBlock({ q }: { q: MatchQuestion }) {
-  const shuffled = useCallback(() => {
-    const rights = [...q.pairs.map(p => p.right)];
-    for (let i = rights.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [rights[i], rights[j]] = [rights[j], rights[i]];
-    }
-    return rights;
-  }, [q]);
-
-  const [shuffledRights] = useState(shuffled);
-  const [selections, setSelections] = useState<Record<number, string>>({});
-  const [checked, setChecked] = useState(false);
-  const allAnswered = q.pairs.every((_, i) => selections[i]);
-
-  return (
-    <div className="border border-border rounded-xl p-4 bg-card">
-      <p className="font-semibold text-sm text-primary mb-4">
-        🔗 Matching — Match each item to the correct description
-        <span className="arabic-text block text-xs text-muted-foreground font-normal mt-0.5">وصّل كل كلمة بتعريفها الصح</span>
-      </p>
-      <div className="space-y-2 mb-4">
-        {q.pairs.map((pair, i) => {
-          const sel = selections[i];
-          const correct = sel === pair.right;
-          return (
-            <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border ${checked
-              ? correct
-                ? "border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-950"
-                : "border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-950"
-              : "border-border"}`}>
-              <span className="text-sm font-semibold w-5/12 pl-1 text-foreground">{pair.left}</span>
-              <span className="text-muted-foreground">→</span>
-              <select
-                disabled={checked}
-                value={sel ?? ""}
-                onChange={e => setSelections(s => ({ ...s, [i]: e.target.value }))}
-                className="flex-1 text-sm border border-border rounded-lg px-2 py-1.5 bg-card text-foreground focus:outline-none focus:border-primary"
-              >
-                <option value="">-- select --</option>
-                {shuffledRights.map((r, ri) => <option key={ri} value={r}>{r}</option>)}
-              </select>
-              {checked && (correct ? <span>✅</span> : <span>❌</span>)}
-            </div>
-          );
-        })}
-      </div>
-      {checked && (
-        <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-700 rounded-lg p-3 text-sm text-blue-800 dark:text-blue-300 mb-3">
-          <strong>Answer Key:</strong>
-          {q.pairs.map((p, i) => (
-            <div key={i} className="mt-1">• {p.left} → <span className="font-medium">{p.right}</span></div>
-          ))}
-        </div>
-      )}
-      {!checked && (
-        <button onClick={() => allAnswered && setChecked(true)} disabled={!allAnswered}
-          className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-semibold disabled:opacity-40 hover:bg-primary/90 transition-colors">
-          Check Answers
-        </button>
-      )}
-    </div>
-  );
-}
-
 function FillBlock({ q, idx }: { q: FillQuestion; idx: number }) {
   const [val, setVal] = useState("");
   const [checked, setChecked] = useState(false);
@@ -300,7 +236,7 @@ export default function QuizSection({
         </div>
       )}
       {tab === "mcq" && mcqs.length > 0 && <MCQSet mcqs={mcqs} lectureId={lectureId} />}
-      {tab === "match" && <div className="space-y-4">{matching.map(q => <MatchingBlock key={q.id} q={q} />)}</div>}
+      {tab === "match" && <div className="space-y-4">{matching.map(q => <MatchingGame key={q.id} q={q} title="Matching — وصّل كل مصطلح بتعريفه" />)}</div>}
       {tab === "fill" && <div className="space-y-4">{fills.map((q, i) => <FillBlock key={q.id} q={q} idx={i} />)}</div>}
     </div>
   );

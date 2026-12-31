@@ -1,4 +1,4 @@
-import { useState, useEffect, type MouseEvent } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { lectureMeta } from "../data/lectureData";
 import { lectureAnsweredCount, lecturePercent } from "../lib/progress";
@@ -7,10 +7,11 @@ import { storage } from "../lib/storage";
 /*
  * Home page = one clear story for a student before the exam:
  *   1. Hero + duas
- *   2. Fast path (doctor revision → final revision → final exam → lectures)
- *   3. Lectures (with progress)
- *   4. Study tools (search / flashcards / starred)
- *   5. Share + Telegram (one combined block, no repeated CTAs)
+ *   2. Course map block (big picture first, before any revision)
+ *   3. Fast path (course map → doctor revision → final revision → final exam)
+ *   4. Lectures (with progress)
+ *   5. Study tools (search / flashcards / starred)
+ *   6. Share + Telegram (one combined block, no repeated CTAs)
  */
 
 function readProgress(): Set<number> {
@@ -47,55 +48,37 @@ function SectionHeading({ title, hint }: { title: string; hint?: string }) {
   );
 }
 
-/** Tap-to-flip salah/dua card with a gentle desktop hover tilt. */
-function SalahFlipCard() {
-  const [flipped, setFlipped] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  function onMove(e: MouseEvent<HTMLButtonElement>) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    setTilt({ x: -py * 6, y: px * 8 });
-  }
-
+/** Salah/dua card: rotating conic border + soft shine + gentle float.
+ *  Tap cross-fades/slides the content to a dua — no 3D flip. */
+function SalahCard() {
+  const [showDua, setShowDua] = useState(false);
   return (
     <button
       type="button"
-      onClick={() => setFlipped(f => !f)}
-      onMouseMove={onMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      aria-label="الصلاة على النبي — اضغط على الكارت لقلبه"
-      aria-pressed={flipped}
-      className="flip-card block w-full max-w-lg mx-auto mt-4 text-center cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      onClick={() => setShowDua(v => !v)}
+      aria-label="الصلاة على النبي — اضغط لعرض دعاء"
+      aria-pressed={showDua}
+      className="salah-card block w-full max-w-lg mx-auto mt-4 text-center cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <span
-        className="flip-tilt block"
-        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
-      >
-        <span className={`flip-inner block ${flipped ? "flipped" : ""}`}>
-          <span className="flip-face salah-border block">
-            <span className="salah-inner block px-6 py-5">
-              <span className="arabic-text block text-base font-bold text-blue-800 dark:text-blue-300 leading-relaxed">
-                اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين
-              </span>
-              <span className="block text-sm text-blue-700 dark:text-blue-400 mt-1 font-semibold">
-                ﷺ لا تنسوا الصلاة على النبي ﷺ
-              </span>
-              <span className="arabic-text flip-hint block text-[11px] text-muted-foreground mt-3">
-                اضغط على الكارت 🤲
-              </span>
+      <span className="salah-card-inner block px-6 py-5">
+        <span className="salah-faces">
+          <span className={`salah-face ${showDua ? "salah-face-hidden" : ""}`} aria-hidden={showDua}>
+            <span className="arabic-text block text-base font-bold text-blue-800 dark:text-blue-300 leading-relaxed">
+              اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين
+            </span>
+            <span className="block text-sm text-blue-700 dark:text-blue-400 mt-1 font-semibold">
+              ﷺ لا تنسوا الصلاة على النبي ﷺ
+            </span>
+            <span className="arabic-text flip-hint block text-[11px] text-muted-foreground mt-3">
+              اضغط للدعاء 🤲
             </span>
           </span>
-          <span className="flip-face flip-back salah-border block" aria-hidden={!flipped}>
-            <span className="salah-inner flex flex-col items-center justify-center px-6 py-5 h-full">
-              <span className="arabic-text block text-base font-bold text-blue-800 dark:text-blue-300 leading-relaxed">
-                ربنا يوفقنا جميعاً ويجعل تعبنا في ميزان حسناتنا، ويكتب لنا النجاح والتفوق 🤍
-              </span>
-              <span className="arabic-text block text-[11px] text-muted-foreground mt-3">
-                اضغط تاني للرجوع
-              </span>
+          <span className={`salah-face ${showDua ? "" : "salah-face-hidden"}`} aria-hidden={!showDua}>
+            <span className="arabic-text block text-base font-bold text-blue-800 dark:text-blue-300 leading-relaxed">
+              ربنا يوفقنا جميعاً ويجعل تعبنا في ميزان حسناتنا، ويكتب لنا النجاح والتفوق 🤍
+            </span>
+            <span className="arabic-text block text-[11px] text-muted-foreground mt-3">
+              اضغط تاني للرجوع
             </span>
           </span>
         </span>
@@ -145,6 +128,7 @@ function ShareButtons() {
 }
 
 const fastPath = [
+  { to: "/overview", title: "🗺️ خريطة المنهج", desc: "خد فكرة عن الـ 11 محاضرة الأول — 5 دقائق بس" },
   { to: "/doctor-revision", title: "مراجعة الدكتور", desc: "حل الأسئلة التفاعلية وابدأ باللي عليها نجمة ★" },
   { to: "/revision", title: "Final Revision Summary", desc: "أهم نقاط كل محاضرة في كروت سريعة" },
   { to: "/exam", title: "Final Exam", desc: "اختبر نفسك في 50 سؤال — تدريب أو بمؤقت" },
@@ -199,10 +183,30 @@ export default function HomePage() {
           </div>
         </div>
 
-        <SalahFlipCard />
+        <SalahCard />
       </section>
 
-      {/* 2 — Fast path */}
+      {/* 2 — Course map first: big picture before any revision */}
+      <section>
+        <Link href="/overview"
+          className="card-lift block rounded-2xl border border-primary/50 bg-card p-5 text-center overflow-hidden relative">
+          <span aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1.5"
+            style={{ background: "linear-gradient(90deg,#f59e0b,#22c55e,#3b82f6,#a855f7,#eab308)" }} />
+          <p className="arabic-text font-extrabold text-lg text-foreground">
+            🗺️ أول مرة؟ خد فكرة عن المنهج الأول
+          </p>
+          <p className="arabic-text text-sm text-muted-foreground mt-1.5 leading-relaxed">
+            مش هتفهم المراجعة وانت مش عارف المنهج بيتكلم عن إيه — شوف خريطة الـ 11 محاضرة
+            بألوانها وقصتها في 5 دقائق، وبعدين راجع واختبر نفسك.
+          </p>
+          <p className="arabic-text text-sm font-bold text-primary mt-3">
+            افهم الخريطة ← راجع مع الدكتور ← اختبر نفسك
+          </p>
+        </Link>
+      </section>
+
+      {/* 3 — Fast path */}
       <section>
         <SectionHeading title="⏰ وقتك ضيق؟ ابدأ من هنا" hint="أسرع طريق لأعلى درجة" />
         <ol className="space-y-2">
@@ -220,15 +224,6 @@ export default function HomePage() {
               </Link>
             </li>
           ))}
-          <li className="flex items-center gap-3 bg-card border border-border rounded-2xl px-4 py-3.5">
-            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-muted text-foreground font-extrabold flex items-center justify-center">
-              4
-            </span>
-            <span className="text-sm">
-              <b>المحاضرات</b>
-              <span className="arabic-text text-muted-foreground"> — لو لسه في وقت، الخرائط الذهنية ونقاط الإرباك تحت</span>
-            </span>
-          </li>
         </ol>
       </section>
 
@@ -297,6 +292,27 @@ export default function HomePage() {
             );
           })}
         </div>
+      </section>
+
+      {/* Matching game showcase */}
+      <section>
+        <Link href="/lecture/1"
+          className="card-lift block bg-card border border-border hover:border-primary rounded-2xl p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="arabic-text font-extrabold text-foreground">🔗 لعبة التوصيل Matching</p>
+              <p className="arabic-text text-sm text-muted-foreground mt-1">
+                اضغط على المصطلح وبعدين تعريفه — موجودة جوه كل محاضرة وفي الامتحان النهائي،
+                الصح بيقفل أخضر والغلط بيتهز 😄
+              </p>
+            </div>
+            <div aria-hidden="true" className="flex items-center gap-2 text-xs font-bold">
+              <span className="match-chip px-2.5 py-1.5 rounded-lg border border-amber-400 bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300">Glucose</span>
+              <span className="text-primary">⇄</span>
+              <span className="match-chip px-2.5 py-1.5 rounded-lg border border-green-400 bg-green-50 dark:bg-green-950 text-green-800 dark:text-green-300">Monosaccharide ✅</span>
+            </div>
+          </div>
+        </Link>
       </section>
 
       {/* 4 — Study tools */}

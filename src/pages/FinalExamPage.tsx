@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import StarButton from "../components/StarButton";
+import MatchingGame from "../components/MatchingGame";
 import { finalExamMCQs, finalExamFills, finalExamMatching } from "../data/finalExamData";
 import type { MCQuestion, FillQuestion, MatchQuestion } from "../data/lectureData";
 
@@ -91,72 +92,6 @@ function ExamFill({ q, idx, onAnswer }: { q: FillQuestion; idx: number; onAnswer
         <div className={`mt-2 p-2 rounded-lg text-sm ${isCorrect ? "bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-700 text-green-800 dark:text-green-300" : "bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-700 text-red-800 dark:text-red-300"}`}>
           {isCorrect ? "✅ Correct!" : `❌ Answer: "${q.answer}"`}
         </div>
-      )}
-    </div>
-  );
-}
-
-function ExamMatch({ q, idx, onAnswer }: { q: MatchQuestion; idx: number; onAnswer: (score: number, total: number) => void }) {
-  const shuffled = useCallback(() => {
-    const rights = [...q.pairs.map(p => p.right)];
-    for (let i = rights.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [rights[i], rights[j]] = [rights[j], rights[i]];
-    }
-    return rights;
-  }, [q]);
-  const [shuffledRights] = useState(shuffled);
-  const [selections, setSelections] = useState<Record<number, string>>({});
-  const [checked, setChecked] = useState(false);
-  const allAnswered = q.pairs.every((_, i) => selections[i]);
-
-  function check() {
-    if (!allAnswered || checked) return;
-    setChecked(true);
-    const correct = q.pairs.filter((p, i) => selections[i] === p.right).length;
-    onAnswer(correct, q.pairs.length);
-  }
-
-  return (
-    <div className="border border-border rounded-xl p-4 bg-card">
-      <p className="font-semibold text-sm text-primary mb-3">
-        🔗 Matching Set {idx + 1} — Match each item to its correct description
-      </p>
-      <div className="space-y-2 mb-3">
-        {q.pairs.map((pair, i) => {
-          const sel = selections[i];
-          const correct = sel === pair.right;
-          return (
-            <div key={i} className={`flex items-center gap-2 p-2 rounded-lg border ${checked ? (correct ? "border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-950" : "border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-950") : "border-border"}`}>
-              <span className="text-sm font-semibold w-5/12 text-foreground">{pair.left}</span>
-              <span className="text-muted-foreground text-xs">→</span>
-              <select
-                disabled={checked}
-                value={sel ?? ""}
-                onChange={e => setSelections(s => ({ ...s, [i]: e.target.value }))}
-                className="flex-1 text-sm border border-border rounded-lg px-2 py-1.5 bg-card text-foreground focus:outline-none focus:border-primary"
-              >
-                <option value="">-- select --</option>
-                {shuffledRights.map((r, ri) => <option key={ri} value={r}>{r}</option>)}
-              </select>
-              {checked && (correct ? <span className="flex-shrink-0">✅</span> : <span className="flex-shrink-0">❌</span>)}
-            </div>
-          );
-        })}
-      </div>
-      {checked && (
-        <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-700 rounded-lg p-3 text-sm text-blue-800 dark:text-blue-300 mb-2">
-          <strong>Answer Key:</strong>
-          {q.pairs.map((p, i) => (
-            <div key={i} className="mt-0.5">• {p.left} → <span className="font-medium">{p.right}</span></div>
-          ))}
-        </div>
-      )}
-      {!checked && (
-        <button onClick={check} disabled={!allAnswered}
-          className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-semibold disabled:opacity-40 hover:bg-primary/90 transition-colors">
-          Check Answers
-        </button>
       )}
     </div>
   );
@@ -433,7 +368,7 @@ export default function FinalExamPage() {
       {tab === "match" && (
         <div className="space-y-4">
           {finalExamMatching.map((q, i) => (
-            <ExamMatch key={q.id} q={q} idx={i} onAnswer={(correct, total) => answerMatch(i, correct, total)} />
+            <MatchingGame key={q.id} q={q} title={`Matching Set ${i + 1} — وصّل كل مصطلح بتعريفه`} onComplete={(correct, total) => answerMatch(i, correct, total)} />
           ))}
         </div>
       )}

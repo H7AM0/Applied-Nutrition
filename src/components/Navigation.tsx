@@ -14,6 +14,7 @@ interface Props {
  */
 const mainLinks = [
   { to: "/", label: "Home" },
+  { to: "/overview", label: "🗺️ خريطة المنهج" },
   { to: "/doctor-revision", label: "مراجعة الدكتور" },
   { to: "/revision", label: "Final Revision" },
   { to: "/exam", label: "Final Exam" },

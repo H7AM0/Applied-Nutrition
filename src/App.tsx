@@ -14,6 +14,7 @@ const DoctorRevisionPage = lazy(() => import("./pages/DoctorRevisionPage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
 const FlashcardsPage = lazy(() => import("./pages/FlashcardsPage"));
 const StarredPage = lazy(() => import("./pages/StarredPage"));
+const OverviewPage = lazy(() => import("./pages/OverviewPage"));
 
 const DARK_KEY = "ecu_dark";
 const WELCOME_SEEN_KEY = "ecu_applied_nutrition_welcome_seen";
@@ -112,6 +113,7 @@ function PageSwitch() {
           <Route path="/search" component={SearchPage} />
           <Route path="/flashcards" component={FlashcardsPage} />
           <Route path="/starred" component={StarredPage} />
+          <Route path="/overview" component={OverviewPage} />
           <Route component={HomePage} />
         </Switch>
       </Suspense>

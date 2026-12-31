@@ -32,6 +32,10 @@ real thing. No accounts, no downloads — just open the link and start studying.
 - **11 lectures** — Carbohydrates, Fats, Proteins, Vitamins & Minerals, Diabetes Mellitus,
   Atherosclerosis, Hypertension, Peptic Ulcer & Gallbladder Disease, Anemia, Liver Disease,
   and Obesity.
+- **Course Map (خريطة المنهج)** — a colour-coded overview page that tells the story of
+  the whole course before any revision: the basics (carbohydrates → vitamins & minerals)
+  then diseases & diet therapy (diabetes → obesity), each lecture with a one-line idea in
+  Arabic, its key concepts, and where you will need it. Start here if you know nothing yet.
 - **Lecture diagrams** — key figures from the original lecture files (carbohydrate
   classification, fatty-acid structures, insulin types, fatty liver, apple vs pear
   obesity, AHA dietary guidance) inside the relevant lectures, with Arabic captions.
@@ -39,7 +43,8 @@ real thing. No accounts, no downloads — just open the link and start studying.
   with a clear Arabic translation under each point, so the concept sticks in both languages.
 - **Common confusion points** — comparison tables for the concepts students mix up most,
   with Arabic under every row.
-- **Interactive questions per lecture** — 20 MCQ + a 5-pair matching table + 5 fill-in-the-blank,
+- **Interactive questions per lecture** — 20 MCQ + a tap-to-match game (tap a term, then
+  its definition; correct pairs lock green, wrong taps shake) + 5 fill-in-the-blank,
   with instant ✅/❌ feedback. Every MCQ (lecture quizzes, final exam, timed-exam
   mistakes report) explains in clear Arabic why the answer is correct, the keyword
   that gives it away in the exam, and why the tempting wrong option is a trap.
@@ -54,8 +59,8 @@ real thing. No accounts, no downloads — just open the link and start studying.
   English with Arabic under each point, for the last hours before the exam.
 - **Final Exam** — 50 MCQ + 10 fill-in-the-blank + 5 matching tables covering every lecture,
   with the same instant-feedback system.
-- **"Short on time? Start here" fast path** — a guided order (doctor's revision → final
-  revision → final exam → lectures) designed for the final days before the exam.
+- **"Short on time? Start here" fast path** — a guided order (course map → doctor's
+  revision → final revision → final exam) designed for the final days before the exam.
 - **Quick search (بحث سريع)** — search every lecture, mind map, confusion table and
   question in Arabic or English, with grouped results that jump to the right place.
 - **Timed exam mode (امتحان بمؤقت)** — the 50 MCQ final exam against the clock
@@ -82,10 +87,14 @@ real thing. No accounts, no downloads — just open the link and start studying.
 | --- | --- |
 | ![Doctor's Revision interactive quiz](assets/screenshots/doctor-revision.webp) | ![Flashcards for must-know numbers](assets/screenshots/flashcards.webp) |
 
+| Course Map — the big picture first |  |
+| --- | --- |
+| ![Course Map page with a colour-coded card per lecture](assets/screenshots/course-map.webp) |  |
+
 <p align="center">
-  <img src="assets/screenshots/flip-card-demo.gif" width="420" alt="Tapping the salah card to flip it and reveal a dua" />
+  <img src="assets/screenshots/salah-card-demo.gif" width="420" alt="The salah card with its rotating glowing border; tapping it cross-fades to a dua" />
   <br />
-  <em>Tap the card to flip it — the salah/dua card on the home page (flashcards flip the same way).</em>
+  <em>The salah/dua card on the home page — rotating glowing border, tap to cross-fade to a dua.</em>
 </p>
 
 ## 🛠️ Tech stack
