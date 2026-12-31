@@ -26,7 +26,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
   };
 
   return (
-    <nav className="sticky top-0 z-40 bg-card/95 backdrop-blur border-b border-border shadow-sm">
+    <nav className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
       <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-primary text-lg">
           🥗 ECU Applied Nutrition
@@ -40,7 +40,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
                 isActive(l.to)
                   ? "bg-primary text-primary-foreground"
                   : l.glow
-                    ? "text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950 font-semibold"
+                    ? "text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950 font-semibold"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
@@ -48,7 +48,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
             </Link>
           ))}
           <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-            className="ml-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0088cc] text-white hover:bg-[#0077b5] transition-colors">
+            className="ml-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
             📱 Telegram
           </a>
           <button
@@ -82,7 +82,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
                 isActive(l.to)
                   ? "bg-primary text-primary-foreground"
                   : l.glow
-                    ? "text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950 font-semibold"
+                    ? "text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950 font-semibold"
                     : "text-muted-foreground hover:bg-muted"
               }`}
             >
@@ -91,7 +91,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
           ))}
           <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
             onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2 rounded-lg text-sm font-medium bg-[#0088cc] text-white">
+            className="block px-3 py-2 rounded-lg text-sm font-medium bg-[#0077b5] text-white">
             📱 Join Telegram Channel
           </a>
         </div>

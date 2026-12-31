@@ -6,11 +6,11 @@ function MindNode({ node, depth = 0 }: { node: MindMapNode; depth?: number }) {
   const hasChildren = node.children && node.children.length > 0;
 
   const depthColors = [
-    "bg-primary text-white font-bold text-base rounded-xl",
+    "bg-primary text-primary-foreground font-bold text-base rounded-xl",
     "bg-primary/10 text-primary font-semibold text-sm rounded-lg border border-primary/20",
     "bg-secondary text-foreground font-medium text-sm rounded-lg",
-    "bg-muted text-muted-foreground text-sm rounded-md",
-    "text-muted-foreground text-xs rounded",
+    "bg-muted text-foreground text-sm rounded-md",
+    "text-foreground/85 text-xs rounded",
   ];
   const colorClass = depthColors[Math.min(depth, depthColors.length - 1)];
 
@@ -30,12 +30,12 @@ function MindNode({ node, depth = 0 }: { node: MindMapNode; depth?: number }) {
         )}
         <div className="flex-1 min-w-0">
           <div>{node.label}</div>
-          <div className="arabic-text text-xs opacity-75 mt-0.5">{node.arabic}</div>
+          <div className="arabic-text text-[13px] font-medium leading-relaxed opacity-90 mt-0.5">{node.arabic}</div>
         </div>
       </div>
 
       {hasChildren && open && (
-        <div className={`border-l-2 ${depth === 0 ? "border-primary/30" : "border-muted"} ml-3 pl-1`}>
+        <div className={`border-l-2 ${depth === 0 ? "border-primary/30" : "border-border"} ml-3 pl-1`}>
           {node.children!.map((child, i) => (
             <MindNode key={i} node={child} depth={depth + 1} />
           ))}

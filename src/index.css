@@ -31,20 +31,20 @@
 :root {
   --background: 210 40% 98%;
   --foreground: 222 47% 11%;
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
+  --border: 214 32% 84%;
+  --input: 214 32% 80%;
   --ring: 199 89% 48%;
   --card: 0 0% 100%;
   --card-foreground: 222 47% 11%;
-  --primary: 199 89% 40%;
+  --primary: 199 92% 34%;
   --primary-foreground: 0 0% 100%;
   --secondary: 210 40% 94%;
   --secondary-foreground: 222 47% 11%;
   --muted: 210 40% 94%;
-  --muted-foreground: 215 16% 47%;
+  --muted-foreground: 215 25% 38%;
   --accent: 199 89% 94%;
-  --accent-foreground: 199 89% 30%;
-  --destructive: 0 84% 60%;
+  --accent-foreground: 199 92% 27%;
+  --destructive: 0 72% 48%;
   --destructive-foreground: 0 0% 100%;
   --app-font-sans: 'Segoe UI', 'Inter', sans-serif;
   --radius: 0.625rem;
@@ -85,7 +85,7 @@
 .prayer-border {
   background: linear-gradient(270deg, #0ea5e9, #38bdf8, #7dd3fc, #0284c7, #0ea5e9);
   background-size: 400% 400%;
-  animation: borderRotate 4s ease infinite;
+  animation: borderRotate 9s ease infinite;
   padding: 3px;
   border-radius: 1rem;
 }
@@ -99,7 +99,7 @@
 .salah-border {
   background: linear-gradient(270deg, #1d4ed8, #3b82f6, #60a5fa, #2563eb, #38bdf8, #1d4ed8);
   background-size: 400% 400%;
-  animation: borderRotate 3s ease infinite;
+  animation: borderRotate 7s ease infinite;
   padding: 3px;
   border-radius: 1rem;
 }
@@ -109,23 +109,16 @@
   border-radius: calc(1rem - 3px);
 }
 
-/* Glowing button for Essay Sheet */
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.5); }
-  50% { box-shadow: 0 0 20px 6px rgba(251, 191, 36, 0.8); }
-}
-
+/* Doctor's revision card: a soft static highlight (no animated
+   box-shadow — that repaints every frame and lags on phones). */
 .glow-btn {
-  animation: glow 2s ease-in-out infinite;
+  box-shadow: 0 4px 18px rgba(251, 191, 36, 0.35);
 }
 
-/* Progress bar animation */
-@keyframes progressFill {
-  from { width: 0%; }
-}
-
-.animate-progress {
-  animation: progressFill 0.5s ease-out forwards;
+/* Progress bars animate with scaleX (compositor-only, no layout). */
+.progress-fill {
+  transform-origin: left center;
+  transition: transform 0.55s ease-out;
 }
 
 /* Correct/Wrong feedback */
@@ -148,7 +141,7 @@
 
 /* Smooth tab transitions */
 .tab-content-enter { opacity: 0; transform: translateY(8px); }
-.tab-content-visible { opacity: 1; transform: translateY(0); transition: all 0.25s ease; }
+.tab-content-visible { opacity: 1; transform: translateY(0); transition: opacity 0.25s ease, transform 0.25s ease; }
 
 /* Arabic text */
 .arabic-text { font-family: 'Segoe UI', 'Arial', sans-serif; direction: rtl; }
@@ -179,4 +172,55 @@
 .ny-sparkles span:nth-child(4){ top:6%; right:28%; animation-delay:1.4s; color:#38bdf8; }
 .ny-sparkles span:nth-child(5){ top:30%; right:6%; animation-delay:.8s; }
 @keyframes nyTwinkle { 0%,100%{ opacity:.15; transform:scale(.8);} 50%{ opacity:.7; transform:scale(1.15);} }
-@media (prefers-reduced-motion: reduce){ .ny-sparkles span{ animation:none; } }
+
+
+
+/* Card hover/tap lift: transform + border colour only. */
+.card-lift {
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    background-color 0.18s ease, color 0.18s ease;
+}
+@media (hover: hover) {
+  .card-lift:hover { transform: translateY(-2px); }
+}
+.card-lift:active { transform: translateY(0) scale(0.99); }
+
+/* Gentle staggered entrance for lecture cards. */
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-enter { animation: cardEnter 0.35s ease-out both; }
+
+/* Tap-to-flip salah/dua card (transform-only 3D flip). */
+.flip-card { perspective: 900px; }
+.flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back {
+  position: absolute; inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* Animated overall-progress ring. */
+.progress-ring { transform: rotate(-90deg); flex-shrink: 0; }
+.progress-ring-value { transition: stroke-dashoffset 0.7s ease-out; }
+
+/* Respect reduced motion everywhere, not just the sparkles. */
+@media (prefers-reduced-motion: reduce) {
+  .ny-sparkles span,
+  .prayer-border,
+  .salah-border,
+  .page-fade-in,
+  .card-enter { animation: none; }
+  .flip-inner,
+  .card-lift,
+  .progress-fill,
+  .progress-ring-value,
+  .lecture-card { transition: none; }
+  .card-lift:hover, .card-lift:active { transform: none; }
+}

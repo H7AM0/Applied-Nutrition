@@ -18,11 +18,16 @@ const StarredPage = lazy(() => import("./pages/StarredPage"));
 const DARK_KEY = "ecu_dark";
 const WELCOME_SEEN_KEY = "ecu_applied_nutrition_welcome_seen";
 
-/** Initial theme: the student's saved choice, else their system preference. */
+/**
+ * Initial theme: dark by default (Mohamed's choice for the site).
+ * A saved preference wins on return visits; the inline script in
+ * index.html applies the same rule before first paint, so there is
+ * no light flash. System preference is intentionally not consulted.
+ */
 function initialDark(): boolean {
   const saved = storage.getItem(DARK_KEY);
   if (saved !== null) return saved === "1";
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+  return true;
 }
 
 export default function App() {
@@ -36,8 +41,14 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
-    storage.setItem(DARK_KEY, dark ? "1" : "0");
   }, [dark]);
+
+  function toggleDark() {
+    setDark((d) => {
+      storage.setItem(DARK_KEY, d ? "0" : "1");
+      return !d;
+    });
+  }
 
   function handleWelcomeClose() {
     storage.setItem(WELCOME_SEEN_KEY, "1");
@@ -51,7 +62,7 @@ export default function App() {
     <Router hook={useHashLocation}>
       <div className="min-h-screen bg-background">
         {showWelcome && <WelcomeModal onClose={handleWelcomeClose} />}
-        <Navigation dark={dark} onToggleDark={() => setDark((d) => !d)} />
+        <Navigation dark={dark} onToggleDark={toggleDark} />
         <main className="max-w-5xl mx-auto px-4 pb-16">
           <PageSwitch />
         </main>

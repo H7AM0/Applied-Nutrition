@@ -96,8 +96,8 @@ export default function FlashcardsPage() {
           عارف {knownCount} من {allCards.length} كارت ✅
         </p>
         <div className="h-2 bg-muted rounded-full overflow-hidden mt-2 max-w-sm mx-auto">
-          <div className="h-full bg-green-500 rounded-full transition-all duration-500"
-            style={{ width: `${allCards.length ? (knownCount / allCards.length) * 100 : 0}%` }} />
+          <div className="progress-fill h-full w-full bg-green-600 rounded-full"
+            style={{ transform: `scaleX(${allCards.length ? knownCount / allCards.length : 0})` }} />
         </div>
       </div>
 

@@ -61,27 +61,21 @@ real thing. No accounts, no downloads — just open the link and start studying.
   review them all in one place before the exam.
 - **Per-lecture progress** — completion percentage per lecture and overall,
   saved locally on the student's device.
-- **Dark mode (الوضع الليلي)** — toggle in the navigation, remembered between visits,
-  defaults to the system preference.
-- **Progress tracking** — completed lecture quizzes and scores are saved locally and shown
-  on the home page.
+- **Dark mode by default (الوضع الليلي)** — the site opens in dark mode on the first
+  visit (no light flash), with a toggle in the navigation for a clear, high-contrast
+  light mode. Your choice is remembered between visits.
 - **Mobile-first and shareable** — responsive layout, WhatsApp/Telegram share buttons and
   copy-link, plus a one-time welcome modal pointing students to the Telegram channel.
 
 ## 📸 Screenshots
 
-<!-- TODO (Mohamed): drop real screenshots into assets/screenshots/ and
-     uncomment the table below. Suggested shots: home page (light),
-     home page (dark mode), a lecture mind map, doctor's revision,
-     timed exam. -->
-
-| Home | Dark mode | Doctor's Revision |
-| --- | --- | --- |
-| _screenshot coming soon_ | _screenshot coming soon_ | _screenshot coming soon_ |
-
-<!-- ![Home](assets/screenshots/home.png) -->
-<!-- ![Dark mode](assets/screenshots/dark-mode.png) -->
-<!-- ![Doctor's Revision](assets/screenshots/doctor-revision.png) -->
+> 📸 **Screenshots coming soon.** To add them: save PNGs as
+> `assets/screenshots/home.png`, `assets/screenshots/dark-mode.png` and
+> `assets/screenshots/doctor-revision.png`, then replace this note with:
+>
+> `![Home](assets/screenshots/home.png)` ·
+> `![Dark mode](assets/screenshots/dark-mode.png)` ·
+> `![Doctor's Revision](assets/screenshots/doctor-revision.png)`
 
 ## 🛠️ Tech stack
 
@@ -109,12 +103,16 @@ src/
     MindMapSection.tsx     # Bilingual lecture mind map
     ConfusionSection.tsx   # Common-confusion comparison tables
     QuizSection.tsx        # MCQ / matching / fill-in-the-blank with feedback
+    StarButton.tsx         # Bookmark a hard question
   pages/
     HomePage.tsx           # Fast path, lecture grid, progress, share
     LecturePage.tsx        # One lecture: mind map, confusion, quiz
     DoctorRevisionPage.tsx # Interactive doctor's revision (115 questions)
     FinalRevisionPage.tsx  # Accordion summary of all lectures
-    FinalExamPage.tsx      # 50 MCQ + 10 fill + 5 matching tables
+    FinalExamPage.tsx      # 50 MCQ + 10 fill + 5 matching, timed mode
+    SearchPage.tsx         # Arabic/English search across everything
+    FlashcardsPage.tsx     # Must-know numbers + memorization cards
+    StarredPage.tsx        # Review bookmarked hard questions
   data/
     lectures/lec1.ts … lec11.ts   # Per-lecture content and questions
     lectureData.ts               # Shared types + lecture registry
@@ -123,6 +121,8 @@ src/
     finalExamData.ts             # Final exam questions
   lib/
     storage.ts             # Crash-safe localStorage wrapper
+    progress.ts            # Per-lecture completion tracking
+    starred.ts             # Hard-question bookmarks
 ```
 
 ## 🚀 Run locally
@@ -142,9 +142,15 @@ npm run preview    # preview the production build locally
 
 ## 🌐 Deployment
 
-Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
-which type-checks, builds, and deploys the site to GitHub Pages.
-One-time setup: **Settings → Pages → Source: GitHub Actions**.
+The site is hosted on **GitHub Pages**, serving the production build committed in
+[`docs/`](docs/) on the `main` branch
+(one-time setup: **Settings → Pages → Deploy from a branch → `main` / `docs`**).
+To publish an update, rebuild and refresh `docs/`:
+
+```bash
+npm run build
+rm -rf docs && cp -r dist docs   # then commit and push
+```
 
 Two choices make the site work from a project subpath
 (`username.github.io/repo-name/`): Vite is configured with a relative `base: "./"`,

@@ -28,7 +28,7 @@ export default function WelcomeModal({ onClose }: Props) {
             <p className="arabic-text text-blue-700 dark:text-blue-400 font-bold leading-relaxed text-sm text-center">
               اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين
             </p>
-            <p className="text-xs text-blue-600 dark:text-blue-500 text-center mt-1 font-semibold">
+            <p className="text-xs text-blue-700 dark:text-blue-400 text-center mt-1 font-semibold">
               ﷺ لا تنسوا الصلاة على النبي ﷺ
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function WelcomeModal({ onClose }: Props) {
             href="https://t.me/ecu_nursing"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-3 bg-[#0088cc] text-white rounded-xl font-semibold hover:bg-[#0077b5] transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-3 bg-[#0077b5] text-white rounded-xl font-semibold hover:bg-[#00669c] transition-colors"
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.022 9.531c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.009 14.53l-2.96-.924c-.643-.203-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.807.056z"/></svg>
             📢 Join ECU Nursing Telegram Channel

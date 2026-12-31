@@ -63,7 +63,7 @@ export default function FinalRevisionPage() {
           const open = openCards.has(sec.id);
           const color = colorLight[sec.color] ? sec.color : "blue";
           return (
-            <div key={sec.id} className={`border-2 rounded-2xl overflow-hidden transition-all ${colorLight[color]}`}>
+            <div key={sec.id} className={`border-2 rounded-2xl overflow-hidden card-lift ${colorLight[color]}`}>
               <button onClick={() => toggle(sec.id)}
                 className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                 <span className="text-2xl">{sec.icon}</span>
@@ -101,7 +101,7 @@ export default function FinalRevisionPage() {
         <p className="font-bold text-foreground mb-1">📱 Prepared and organized by ECU Nursing Telegram Channel</p>
         <p className="text-sm text-muted-foreground mb-3">https://t.me/ecu_nursing</p>
         <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0088cc] text-white rounded-xl text-sm font-semibold hover:bg-[#0077b5] transition-colors">
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0077b5] text-white rounded-xl text-sm font-semibold hover:bg-[#00669c] transition-colors">
           📢 Join ECU Nursing Telegram Channel
         </a>
       </div>

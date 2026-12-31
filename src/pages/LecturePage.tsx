@@ -136,7 +136,7 @@ export default function LecturePage() {
             return (
               <button key={s}
                 onClick={() => goSection(s)}
-                className={`flex-1 min-w-fit flex flex-col items-center py-2 px-2 rounded-xl text-xs font-medium transition-all whitespace-nowrap border-2 ${
+                className={`flex-1 min-w-fit flex flex-col items-center py-2 px-2 rounded-xl text-xs font-medium card-lift whitespace-nowrap border-2 ${
                   isActive
                     ? `${colorBg[lecture.color]} text-white border-transparent shadow-md scale-105`
                     : isPast
@@ -154,8 +154,8 @@ export default function LecturePage() {
         {/* Progress line */}
         <div className="mt-2 h-1.5 bg-muted rounded-full overflow-hidden">
           <div
-            className={`h-full ${colorBg[lecture.color]} rounded-full transition-all duration-500`}
-            style={{ width: `${((currentIdx + 1) / SECTIONS.length) * 100}%` }}
+            className={`progress-fill h-full w-full ${colorBg[lecture.color]} rounded-full`}
+            style={{ transform: `scaleX(${(currentIdx + 1) / SECTIONS.length})` }}
           />
         </div>
         <p className="text-xs text-muted-foreground text-center mt-1">
@@ -204,7 +204,7 @@ export default function LecturePage() {
         {prevSection ? (
           <button
             onClick={() => goSection(prevSection)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border text-sm font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all group"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border text-sm font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 card-lift group"
           >
             <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
             <div className="text-left">
@@ -217,7 +217,7 @@ export default function LecturePage() {
         {!isLastSection && nextSection ? (
           <button
             onClick={() => goSection(nextSection)}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white ${colorBg[lecture.color]} hover:opacity-90 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 group`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white ${colorBg[lecture.color]} hover:opacity-90 card-lift shadow-md hover:shadow-lg hover:-translate-y-0.5 group`}
           >
             <div className="text-right">
               <div className="text-xs opacity-80">Next Section</div>
@@ -227,14 +227,14 @@ export default function LecturePage() {
           </button>
         ) : isLastSection ? (
           <div className="flex flex-col items-end gap-1">
-            <div className="text-sm font-bold text-green-600 dark:text-green-400 flex items-center gap-1">
+            <div className="text-sm font-bold text-green-700 dark:text-green-400 flex items-center gap-1">
               🎉 Lecture Complete!
             </div>
             {nextLec && (
               <Link
                 href={`/lecture/${nextLec.id}`}
                 onClick={() => setTimeout(scrollTop, 50)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white ${colorBg[lecture.color]} hover:opacity-90 transition-all`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white ${colorBg[lecture.color]} hover:opacity-90 card-lift`}
               >
                 Next Lecture → {nextLec.title.split(" ").slice(0,3).join(" ")}…
               </Link>
@@ -274,7 +274,7 @@ export default function LecturePage() {
       <div className="mt-6 text-center border-t border-border pt-6">
         <p className="text-sm text-muted-foreground mb-2">📱 Prepared by ECU Nursing</p>
         <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0088cc] text-white rounded-xl text-sm font-semibold hover:bg-[#0077b5] transition-colors">
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0077b5] text-white rounded-xl text-sm font-semibold hover:bg-[#00669c] transition-colors">
           Join Telegram Channel → t.me/ecu_nursing
         </a>
       </div>

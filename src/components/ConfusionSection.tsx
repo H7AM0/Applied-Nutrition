@@ -5,12 +5,12 @@ const aspectColor: Record<string, string> = {
   teal:    "text-teal-600 dark:text-teal-400",
   purple:  "text-purple-600 dark:text-purple-400",
   red:     "text-red-600 dark:text-red-400",
-  green:   "text-green-600 dark:text-green-400",
+  green:   "text-green-700 dark:text-green-400",
   orange:  "text-orange-600 dark:text-orange-400",
   indigo:  "text-indigo-600 dark:text-indigo-400",
   emerald: "text-emerald-600 dark:text-emerald-400",
   rose:    "text-rose-600 dark:text-rose-400",
-  amber:   "text-amber-600 dark:text-amber-400",
+  amber:   "text-amber-700 dark:text-amber-400",
 };
 
 export default function ConfusionSection({
@@ -43,12 +43,12 @@ export default function ConfusionSection({
             {/* TermA header */}
             <div className="bg-blue-700 dark:bg-blue-800 text-white px-4 py-3 border-l border-blue-600">
               <div className="font-bold text-sm">{table.termA}</div>
-              <div className="arabic-text text-xs opacity-85 mt-0.5">{table.arabicA}</div>
+              <div className="arabic-text text-xs opacity-95 mt-0.5">{table.arabicA}</div>
             </div>
             {/* TermB header */}
             <div className="bg-indigo-700 dark:bg-indigo-800 text-white px-4 py-3 border-l border-indigo-600">
               <div className="font-bold text-sm">{table.termB}</div>
-              <div className="arabic-text text-xs opacity-85 mt-0.5">{table.arabicB}</div>
+              <div className="arabic-text text-xs opacity-95 mt-0.5">{table.arabicB}</div>
             </div>
           </div>
 

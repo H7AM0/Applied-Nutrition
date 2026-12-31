@@ -74,13 +74,13 @@ function ShareButtons() {
       <div className="flex flex-wrap gap-2 justify-center">
         <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`}
           target="_blank" rel="noreferrer"
-          className="flex items-center gap-1.5 px-4 py-2 bg-[#25d366] text-white rounded-xl text-sm font-semibold hover:bg-[#1ebe5e] transition-colors">
+          className="flex items-center gap-1.5 px-4 py-2 bg-[#128c4a] text-white rounded-xl text-sm font-semibold hover:bg-[#0e7a3f] transition-colors">
           <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.197l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.982-3.588c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.939-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.931-6.937 6.931z"/></svg>
           WhatsApp
         </a>
         <a href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareText)}`}
           target="_blank" rel="noreferrer"
-          className="flex items-center gap-1.5 px-4 py-2 bg-[#0088cc] text-white rounded-xl text-sm font-semibold hover:bg-[#0077b5] transition-colors">
+          className="flex items-center gap-1.5 px-4 py-2 bg-[#0077b5] text-white rounded-xl text-sm font-semibold hover:bg-[#00669c] transition-colors">
           📱 Telegram
         </a>
         <button onClick={copyLink}
@@ -96,6 +96,7 @@ export default function HomePage() {
   const [doneLectures, setDoneLectures] = useState<Set<number>>(() => readProgress());
   const [mcqScores, setMcqScores] = useState<Map<number, string>>(() => readScores());
   const [, setProgressTick] = useState(0);
+  const [salahFlipped, setSalahFlipped] = useState(false);
 
   useEffect(() => {
     function onUpdate() {
@@ -119,7 +120,7 @@ export default function HomePage() {
       {/* Hero */}
       <div className="text-center mb-8 relative">
         <div className="ny-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
-        <p className="arabic-text text-sm font-bold text-amber-600 dark:text-amber-400 mb-2">🎉 سنة جديدة سعيدة — Happy New Year 🎉</p>
+        <p className="arabic-text text-sm font-bold text-amber-700 dark:text-amber-400 mb-2">🎉 سنة جديدة سعيدة — Happy New Year 🎉</p>
         <p className="arabic-text text-xs text-muted-foreground mb-4">ربنا يجعلها سنة نجاح وتفوق لينا كلنا 🤍</p>
         <div className="text-6xl mb-4">🥗</div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-2">ECU Nursing</h1>
@@ -137,17 +138,32 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Salah box */}
-        <div className="salah-border max-w-lg mx-auto mt-4">
-          <div className="salah-inner px-6 py-4">
-            <p className="arabic-text text-base font-bold text-blue-700 dark:text-blue-400 text-center leading-relaxed">
-              اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين
-            </p>
-            <p className="text-sm text-blue-600 dark:text-blue-500 text-center mt-1 font-semibold">
-              ﷺ لا تنسوا الصلاة على النبي ﷺ
-            </p>
-          </div>
-        </div>
+        {/* Salah box — tap to flip for a short dua */}
+        <button type="button" onClick={() => setSalahFlipped(f => !f)}
+          aria-label="الصلاة على النبي — اضغط لقلب الكارت"
+          className="flip-card block w-full max-w-lg mx-auto mt-4 text-center cursor-pointer">
+          <span className={`flip-inner block ${salahFlipped ? "flipped" : ""}`}>
+            <span className="flip-face salah-border block">
+              <span className="salah-inner block px-6 py-4">
+                <span className="arabic-text block text-base font-bold text-blue-800 dark:text-blue-300 leading-relaxed">
+                  اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين
+                </span>
+                <span className="block text-sm text-blue-700 dark:text-blue-400 mt-1 font-semibold">
+                  ﷺ لا تنسوا الصلاة على النبي ﷺ
+                </span>
+                <span className="arabic-text block text-[11px] text-muted-foreground mt-2">اضغط على الكارت 🤲</span>
+              </span>
+            </span>
+            <span className="flip-face flip-back salah-border block">
+              <span className="salah-inner flex flex-col items-center justify-center px-6 py-4 h-full">
+                <span className="arabic-text block text-base font-bold text-blue-800 dark:text-blue-300 leading-relaxed">
+                  ربنا يوفقنا جميعاً ويجعل تعبنا في ميزان حسناتنا، ويكتب لنا النجاح والتفوق 🤍
+                </span>
+                <span className="arabic-text block text-[11px] text-muted-foreground mt-2">اضغط تاني للرجوع</span>
+              </span>
+            </span>
+          </span>
+        </button>
 
         {/* Share section */}
         <div className="mt-6">
@@ -165,24 +181,24 @@ export default function HomePage() {
         <ol className="space-y-2.5">
           <li>
             <Link href="/doctor-revision" className="flex items-center gap-3 bg-card/80 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-3 hover:border-rose-400 transition-colors">
-              <span className="text-xl font-extrabold text-rose-500">1</span>
+              <span className="text-xl font-extrabold text-rose-700 dark:text-rose-400">1</span>
               <span className="text-sm"><b>مراجعة الدكتور</b> — حل الأسئلة التفاعلية وابدأ باللي عليها نجمة ★</span>
             </Link>
           </li>
           <li>
             <Link href="/revision" className="flex items-center gap-3 bg-card/80 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-3 hover:border-rose-400 transition-colors">
-              <span className="text-xl font-extrabold text-rose-500">2</span>
+              <span className="text-xl font-extrabold text-rose-700 dark:text-rose-400">2</span>
               <span className="text-sm"><b>Final Revision Summary</b> — أهم نقاط كل محاضرة في كروت سريعة</span>
             </Link>
           </li>
           <li>
             <Link href="/exam" className="flex items-center gap-3 bg-card/80 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-3 hover:border-rose-400 transition-colors">
-              <span className="text-xl font-extrabold text-rose-500">3</span>
+              <span className="text-xl font-extrabold text-rose-700 dark:text-rose-400">3</span>
               <span className="text-sm"><b>Final Exam</b> — اختبر نفسك في 50 سؤال بتصحيح فوري</span>
             </Link>
           </li>
           <li className="flex items-center gap-3 bg-card/80 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-3">
-            <span className="text-xl font-extrabold text-rose-500">4</span>
+            <span className="text-xl font-extrabold text-rose-700 dark:text-rose-400">4</span>
             <span className="text-sm"><b>المحاضرات</b> — لو لسه في وقت، ارجع للخرائط الذهنية ونقاط الإرباك تحت</span>
           </li>
         </ol>
@@ -192,7 +208,7 @@ export default function HomePage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
         {/* Essay Sheet - glowing */}
         <Link href="/doctor-revision"
-          className="glow-btn flex items-center gap-3 bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 border-2 border-amber-400 dark:border-amber-600 rounded-2xl p-4 transition-all hover:-translate-y-0.5">
+          className="glow-btn flex items-center gap-3 bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 border-2 border-amber-400 dark:border-amber-600 rounded-2xl p-4 card-lift hover:-translate-y-0.5">
           <span className="text-2xl">📄</span>
           <div>
             <div className="font-bold text-blue-700 dark:text-blue-400 text-sm">مراجعة الدكتور</div>
@@ -201,7 +217,7 @@ export default function HomePage() {
         </Link>
 
         <Link href="/revision"
-          className="flex items-center gap-3 bg-gradient-to-r from-primary/10 to-primary/5 border border-primary/20 hover:border-primary/50 rounded-2xl p-4 transition-all hover:-translate-y-0.5">
+          className="flex items-center gap-3 bg-gradient-to-r from-primary/10 to-primary/5 border border-primary/20 hover:border-primary/50 rounded-2xl p-4 card-lift hover:-translate-y-0.5">
           <span className="text-2xl">📋</span>
           <div>
             <div className="font-bold text-primary text-sm">Final Revision</div>
@@ -210,7 +226,7 @@ export default function HomePage() {
         </Link>
 
         <Link href="/exam"
-          className="flex items-center gap-3 bg-gradient-to-r from-rose-50 to-orange-50 dark:from-rose-950 dark:to-orange-950 border border-rose-200 dark:border-rose-800 hover:border-rose-400 rounded-2xl p-4 transition-all hover:-translate-y-0.5">
+          className="flex items-center gap-3 bg-gradient-to-r from-rose-50 to-orange-50 dark:from-rose-950 dark:to-orange-950 border border-rose-200 dark:border-rose-800 hover:border-rose-400 rounded-2xl p-4 card-lift hover:-translate-y-0.5">
           <span className="text-2xl">📝</span>
           <div>
             <div className="font-bold text-rose-700 dark:text-rose-400 text-sm">Final Exam</div>
@@ -222,19 +238,19 @@ export default function HomePage() {
       {/* Study tools */}
       <div className="grid grid-cols-3 gap-3 mb-8">
         <Link href="/search"
-          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 transition-all hover:-translate-y-0.5 text-center">
+          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 card-lift hover:-translate-y-0.5 text-center">
           <span className="text-2xl">🔍</span>
           <span className="font-bold text-sm text-foreground">بحث سريع</span>
           <span className="text-[11px] text-muted-foreground arabic-text">في كل المحاضرات والأسئلة</span>
         </Link>
         <Link href="/flashcards"
-          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 transition-all hover:-translate-y-0.5 text-center">
+          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 card-lift hover:-translate-y-0.5 text-center">
           <span className="text-2xl">🃏</span>
           <span className="font-bold text-sm text-foreground">فلاش كاردز</span>
           <span className="text-[11px] text-muted-foreground arabic-text">الأرقام والبصمجة</span>
         </Link>
         <Link href="/starred"
-          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 transition-all hover:-translate-y-0.5 text-center">
+          className="flex flex-col items-center gap-1 bg-card border border-border hover:border-primary rounded-2xl p-3 card-lift hover:-translate-y-0.5 text-center">
           <span className="text-2xl">⭐</span>
           <span className="font-bold text-sm text-foreground">الأسئلة الصعبة</span>
           <span className="text-[11px] text-muted-foreground arabic-text">اللي علّمتها بنجمة</span>
@@ -248,20 +264,29 @@ export default function HomePage() {
             <p className="font-bold text-foreground text-sm">📊 Your MCQ Progress</p>
             <p className="arabic-text text-xs text-muted-foreground mt-0.5">تقدمك في أسئلة المحاضرات — تحسب تلقائياً لما تخلص MCQ كل محاضرة</p>
           </div>
-          <div className="text-right">
+          <div className="text-right flex items-center gap-3">
+            <svg className="progress-ring" width="52" height="52" viewBox="0 0 52 52" role="img" aria-label={`تقدمك ${overallPercent}%`}>
+              <circle cx="26" cy="26" r="22" fill="none" strokeWidth="5" className="stroke-muted" />
+              <circle cx="26" cy="26" r="22" fill="none" strokeWidth="5" strokeLinecap="round"
+                className="stroke-primary progress-ring-value"
+                strokeDasharray={2 * Math.PI * 22}
+                strokeDashoffset={2 * Math.PI * 22 * (1 - overallPercent / 100)} />
+            </svg>
+            <div>
             <span className="text-2xl font-extrabold text-primary">{overallPercent}%</span>
             <p className="text-xs text-muted-foreground">{answeredTotal}/{totalQuestions} سؤال اتحل</p>
             <p className="text-xs text-muted-foreground">{doneCount}/{totalCount} lectures done</p>
+            </div>
           </div>
         </div>
         <div className="h-2.5 bg-muted rounded-full overflow-hidden">
           <div
-            className="h-full bg-primary rounded-full transition-all duration-700"
-            style={{ width: `${overallPercent}%` }}
+            className="progress-fill h-full w-full bg-primary rounded-full"
+            style={{ transform: `scaleX(${overallPercent / 100})` }}
           />
         </div>
         {doneCount === totalCount && (
-          <p className="text-center text-sm font-bold text-green-600 dark:text-green-400 mt-2">
+          <p className="text-center text-sm font-bold text-green-700 dark:text-green-400 mt-2">
             🎉 أنت ذاكرت كل المحاضرات! جاهز للامتحان
           </p>
         )}
@@ -290,19 +315,20 @@ export default function HomePage() {
         <span className="text-xs text-muted-foreground arabic-text">اضغط على أي محاضرة تبدأ</span>
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
-        {lectureMeta.map(lec => {
+        {lectureMeta.map((lec, lecIndex) => {
           const isDone = doneLectures.has(lec.id);
           const score = mcqScores.get(lec.id);
           const [correct, total] = score ? score.split("/").map(Number) : [0, 0];
           const isPerfect = isDone && correct === total;
           return (
             <Link key={lec.id} href={`/lecture/${lec.id}`}
-              className={`lecture-card flex items-start gap-3 p-4 rounded-2xl border-2 bg-gradient-to-br ${colorMap[lec.color]} transition-all`}
+              style={{ animationDelay: `${Math.min(lecIndex, 8) * 45}ms` }}
+              className={`lecture-card card-enter flex items-start gap-3 p-4 rounded-2xl border-2 bg-gradient-to-br ${colorMap[lec.color]}`}
             >
               <div className="relative flex-shrink-0">
                 <span className="text-2xl">{lec.icon}</span>
                 {isDone && (
-                  <span className="absolute -top-1 -right-1 text-xs bg-green-500 text-white rounded-full w-4 h-4 flex items-center justify-center">✓</span>
+                  <span className="absolute -top-1 -right-1 text-xs bg-green-700 text-white rounded-full w-4 h-4 flex items-center justify-center">✓</span>
                 )}
               </div>
               <div className="min-w-0 flex-1">
@@ -316,17 +342,17 @@ export default function HomePage() {
                     </span>
                   )}
                   {isDone && !score && (
-                    <span className="text-xs text-green-600 dark:text-green-400 font-semibold">MCQ ✅</span>
+                    <span className="text-xs text-green-700 dark:text-green-400 font-semibold">MCQ ✅</span>
                   )}
                 </div>
                 <div className="font-semibold text-sm text-foreground leading-tight">{lec.title}</div>
                 <div className="arabic-text text-xs text-muted-foreground mt-0.5">{lec.arabicTitle}</div>
                 <div className="flex flex-wrap gap-1 mt-2">
-                  <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">🗺️ Mind Map</span>
-                  <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">⚡ Confusion</span>
-                  <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">📝 {lec.mcqCount} MCQ</span>
-                  <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">🔗 Matching</span>
-                  <span className="text-xs bg-card/60 dark:bg-card/30 px-2 py-0.5 rounded-full text-muted-foreground">✏️ Fill</span>
+                  <span className="text-xs bg-card/85 dark:bg-card/40 px-2 py-0.5 rounded-full text-foreground/80 font-medium">🗺️ Mind Map</span>
+                  <span className="text-xs bg-card/85 dark:bg-card/40 px-2 py-0.5 rounded-full text-foreground/80 font-medium">⚡ Confusion</span>
+                  <span className="text-xs bg-card/85 dark:bg-card/40 px-2 py-0.5 rounded-full text-foreground/80 font-medium">📝 {lec.mcqCount} MCQ</span>
+                  <span className="text-xs bg-card/85 dark:bg-card/40 px-2 py-0.5 rounded-full text-foreground/80 font-medium">🔗 Matching</span>
+                  <span className="text-xs bg-card/85 dark:bg-card/40 px-2 py-0.5 rounded-full text-foreground/80 font-medium">✏️ Fill</span>
                 </div>
                 <div className="mt-2.5">
                   <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
@@ -334,8 +360,8 @@ export default function HomePage() {
                     <span className="font-bold">{lecturePercent(lec.id, lec.mcqCount)}%</span>
                   </div>
                   <div className="h-1.5 bg-card/70 dark:bg-card/40 rounded-full overflow-hidden">
-                    <div className="h-full bg-primary rounded-full transition-all duration-500"
-                      style={{ width: `${lecturePercent(lec.id, lec.mcqCount)}%` }} />
+                    <div className="progress-fill h-full w-full bg-primary rounded-full"
+                      style={{ transform: `scaleX(${lecturePercent(lec.id, lec.mcqCount) / 100})` }} />
                   </div>
                 </div>
               </div>
@@ -349,7 +375,7 @@ export default function HomePage() {
         <p className="font-bold text-foreground mb-1">📱 Prepared and organized by ECU Nursing Telegram Channel</p>
         <p className="text-sm text-muted-foreground mb-3">انضم لقناة التليجرام للمواد، التحديثات، والدعم</p>
         <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0088cc] text-white rounded-xl font-semibold hover:bg-[#0077b5] transition-colors">
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0077b5] text-white rounded-xl font-semibold hover:bg-[#00669c] transition-colors">
           <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.022 9.531c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.009 14.53l-2.96-.924c-.643-.203-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.807.056z"/></svg>
           📢 Join ECU Nursing Telegram Channel
         </a>

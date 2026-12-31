@@ -28,7 +28,7 @@ function ExamMCQ({ q, idx, onAnswer }: { q: MCQuestion; idx: number; onAnswer: (
       </div>
       <div className="space-y-2">
         {q.options.map((opt, oi) => {
-          let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-all ";
+          let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer card-lift ";
           if (!answered) cls += "border-border hover:border-primary hover:bg-primary/5";
           else if (oi === q.correct) cls += "border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-700 text-green-800 dark:text-green-300 font-medium";
           else if (oi === selected) cls += "border-red-400 bg-red-50 dark:bg-red-950 dark:border-red-700 text-red-800 dark:text-red-300";
@@ -175,7 +175,7 @@ function ScoreBanner({ correct, total }: { correct: number; total: number }) {
             <span className="font-bold text-foreground">{pct}% {grade}</span>
           </div>
           <div className="h-2 bg-muted rounded-full overflow-hidden">
-            <div className={`h-full ${color} animate-progress rounded-full transition-all duration-500`} style={{ width: `${pct}%` }} />
+            <div className={`progress-fill h-full w-full ${color} rounded-full`} style={{ transform: `scaleX(${pct / 100})` }} />
           </div>
         </div>
       </div>
@@ -273,7 +273,7 @@ function TimedExam() {
           📋 تقرير الأخطاء ({mistakes.length})
         </h2>
         {mistakes.length === 0 ? (
-          <p className="arabic-text text-green-600 dark:text-green-400 font-bold">🎉 مفيش أخطاء، كل الإجابات صح!</p>
+          <p className="arabic-text text-green-700 dark:text-green-400 font-bold">🎉 مفيش أخطاء، كل الإجابات صح!</p>
         ) : (
           <div className="space-y-4">
             {mistakes.map(({ q, i, chosen }) => (
@@ -325,7 +325,7 @@ function TimedExam() {
               {q.options.map((opt, oi) => (
                 <div key={oi}
                   onClick={() => setAnswers(a => { const n = [...a]; n[i] = oi; return n; })}
-                  className={`border rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-all ${answers[i] === oi ? "border-primary bg-primary/10 font-semibold" : "border-border hover:border-primary hover:bg-primary/5"}`}>
+                  className={`border rounded-lg px-4 py-2.5 text-sm cursor-pointer card-lift ${answers[i] === oi ? "border-primary bg-primary/10 font-semibold" : "border-border hover:border-primary hover:bg-primary/5"}`}>
                   <span className="font-bold mr-2">{String.fromCharCode(65 + oi)}.</span>{opt}
                 </div>
               ))}
@@ -442,7 +442,7 @@ export default function FinalExamPage() {
       <div className="mt-8 text-center bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
         <p className="font-bold text-foreground mb-1">📱 Prepared by ECU Nursing</p>
         <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0088cc] text-white rounded-xl font-semibold hover:bg-[#0077b5] transition-colors">
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0077b5] text-white rounded-xl font-semibold hover:bg-[#00669c] transition-colors">
           Join → t.me/ecu_nursing
         </a>
       </div>

@@ -46,7 +46,7 @@ function MCQBlock({
       </div>
       <div className="space-y-2">
         {q.options.map((opt, oi) => {
-          let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-all ";
+          let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer card-lift ";
           if (!answered) {
             cls += "border-border hover:border-primary hover:bg-primary/5";
           } else if (oi === q.correct) {
@@ -109,16 +109,16 @@ function MCQSet({ mcqs, lectureId }: { mcqs: MCQuestion[]; lectureId?: number })
             <span className="text-muted-foreground">Progress:</span>
             <div className="w-28 h-1.5 bg-muted rounded-full overflow-hidden">
               <div
-                className="h-full bg-primary rounded-full transition-all duration-300"
-                style={{ width: `${(answeredCount / mcqs.length) * 100}%` }}
+                className="progress-fill h-full w-full bg-primary rounded-full"
+                style={{ transform: `scaleX(${mcqs.length ? answeredCount / mcqs.length : 0})` }}
               />
             </div>
             <span className="text-xs text-muted-foreground">{answeredCount}/{mcqs.length}</span>
           </div>
           <div className="flex items-center gap-1 font-semibold">
-            <span className="text-green-600 dark:text-green-400">{correctCount} ✅</span>
+            <span className="text-green-700 dark:text-green-400">{correctCount} ✅</span>
             <span className="text-muted-foreground mx-1">|</span>
-            <span className="text-red-500 dark:text-red-400">{answeredCount - correctCount} ❌</span>
+            <span className="text-red-700 dark:text-red-400">{answeredCount - correctCount} ❌</span>
           </div>
         </div>
       )}

@@ -26,7 +26,7 @@ function StarredCard({ q }: { q: StarredQuestion }) {
       {isMcq ? (
         <div className="space-y-2">
           {q.options.map((opt, oi) => {
-            let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-all ";
+            let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer card-lift ";
             if (!answered) cls += "border-border hover:border-primary hover:bg-primary/5";
             else if (oi === q.correct) cls += "border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-700 text-green-800 dark:text-green-300 font-medium";
             else if (oi === selected) cls += "border-red-400 bg-red-50 dark:bg-red-950 dark:border-red-700 text-red-800 dark:text-red-300";

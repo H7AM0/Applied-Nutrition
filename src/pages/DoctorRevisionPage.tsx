@@ -31,7 +31,7 @@ function QuestionCard({ q, idx }: { q: RevisionQuestion; idx: number }) {
       {isMcq ? (
         <div className="space-y-2">
           {q.options.map((opt, oi) => {
-            let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-all ";
+            let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer card-lift ";
             if (!answered) cls += "border-border hover:border-primary hover:bg-primary/5";
             else if (oi === q.correct) cls += "border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-700 text-green-800 dark:text-green-300 font-medium";
             else if (oi === selected) cls += "border-red-400 bg-red-50 dark:bg-red-950 dark:border-red-700 text-red-800 dark:text-red-300";
@@ -100,22 +100,22 @@ export default function DoctorRevisionPage() {
       {/* PDF via Telegram only */}
       <div className="grid sm:grid-cols-2 gap-3 mb-6">
         <a href="https://t.me/ecu_nursing/522" target="_blank" rel="noreferrer"
-          className="block border-2 border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 rounded-2xl p-4 hover:-translate-y-0.5 transition-all">
+          className="block border-2 border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 rounded-2xl p-4 hover:-translate-y-0.5 card-lift">
           <div className="text-2xl mb-1">📚</div>
           <div className="font-extrabold text-foreground text-sm">Revision Questions File — 22 pages</div>
           <p className="arabic-text text-sm text-muted-foreground mt-1 leading-relaxed">
             لو عايز ملف الأسئلة PDF، افتح اللينك ده وهيوديك على بوست التيليجرام تنزّله من هناك.
           </p>
-          <span className="inline-block mt-2 px-4 py-2 bg-[#0088cc] text-white rounded-xl text-sm font-semibold">📱 افتح على التيليجرام</span>
+          <span className="inline-block mt-2 px-4 py-2 bg-[#0077b5] text-white rounded-xl text-sm font-semibold">📱 افتح على التيليجرام</span>
         </a>
         <a href="https://t.me/ecu_nursing/523" target="_blank" rel="noreferrer"
-          className="block border-2 border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 rounded-2xl p-4 hover:-translate-y-0.5 transition-all">
+          className="block border-2 border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 rounded-2xl p-4 hover:-translate-y-0.5 card-lift">
           <div className="text-2xl mb-1">📖</div>
           <div className="font-extrabold text-foreground text-sm">Explained Revision File — 59 pages</div>
           <p className="arabic-text text-sm text-muted-foreground mt-1 leading-relaxed">
             ولو عايز ملف شرح المراجعة كامل PDF، افتح اللينك ده وهيوديك على بوست التيليجرام تنزّله من هناك.
           </p>
-          <span className="inline-block mt-2 px-4 py-2 bg-[#0088cc] text-white rounded-xl text-sm font-semibold">📱 افتح على التيليجرام</span>
+          <span className="inline-block mt-2 px-4 py-2 bg-[#0077b5] text-white rounded-xl text-sm font-semibold">📱 افتح على التيليجرام</span>
         </a>
       </div>
 
@@ -138,7 +138,7 @@ export default function DoctorRevisionPage() {
           <ul className="space-y-2">
             {mustKnowNumbers.map((n, i) => (
               <li key={i} className="flex gap-2 text-sm text-foreground">
-                <span className="text-rose-500 font-bold flex-shrink-0">•</span>
+                <span className="text-rose-700 dark:text-rose-400 font-bold flex-shrink-0">•</span>
                 <span>{n.en}<span className="arabic-text block text-xs text-muted-foreground mt-0.5">{n.ar}</span></span>
               </li>
             ))}
@@ -166,7 +166,7 @@ export default function DoctorRevisionPage() {
         <p className="font-bold text-foreground mb-1">📱 Prepared and organized by ECU Nursing Telegram Channel</p>
         <p className="text-sm text-muted-foreground mb-3">https://t.me/ecu_nursing</p>
         <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0088cc] text-white rounded-xl text-sm font-semibold hover:bg-[#0077b5] transition-colors">
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0077b5] text-white rounded-xl text-sm font-semibold hover:bg-[#00669c] transition-colors">
           📢 Join ECU Nursing Telegram Channel
         </a>
       </div>
