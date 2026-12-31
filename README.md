@@ -1,18 +1,23 @@
 # 🥗 ECU Applied Nutrition — Interactive Study Site
 
-An interactive revision website for **Applied Nutrition**, built for my classmates at the
-**Faculty of Nursing, Egyptian Chinese University (ECU)**. It turns the full course into a
-fast, exam-focused study path: bilingual mind maps, questions with instant feedback, the
-doctor's revision solved interactively, a final revision summary, and a full final exam.
+Hi, I'm **Mohamed**, a nursing student at the **Faculty of Nursing, Egyptian Chinese
+University (ECU)**. A few days before our Applied Nutrition exam, I noticed my classmates
+were drowning in lecture slides with very little time left — so I built this site to help
+us revise smarter, not longer.
 
-**Live demo:** https://h7am0.github.io/Applied-Nutrition/
-`https://<github-username>.github.io/<repo-name>/`
+It brings the whole course together in one place: every lecture as a clear mind map with
+Arabic explanations, questions you can solve with instant feedback, the doctor's revision
+session turned into interactive practice, and a final exam to test yourself before the
+real thing. No accounts, no downloads — just open the link and start studying.
 
-**Community:** revision PDFs and updates are shared on the ECU Nursing Telegram channel —
+**▶️ Try it live:** https://h7am0.github.io/Applied-Nutrition/
+
+**📢 Community:** revision PDFs and updates are shared on the ECU Nursing Telegram channel —
 [https://t.me/ecu_nursing](https://t.me/ecu_nursing)
 
-> 📸 Screenshots: add home / lecture / dark-mode screenshots to `docs/` and link them here
-> after the first deploy.
+> Built with my own study structure and review, using AI tools as an assistant for code
+> and content organization. Every question and explanation was checked against the
+> course lectures and the doctor's revision session.
 
 ---
 
@@ -55,7 +60,7 @@ doctor's revision solved interactively, a final revision summary, and a full fin
 | Build tool | Vite 6                                   |
 | Styling    | Tailwind CSS 4                           |
 | Routing    | Wouter (hash routing, GitHub Pages-safe) |
-| Hosting    | GitHub Pages via GitHub Actions          |
+| Hosting    | GitHub Pages (built site in `docs/`)    |
 
 All course content lives in typed data files under `src/data/`, so adding or editing a
 lecture means editing one file — no component changes needed.
